@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 372" width="900" height="372">
+  <defs>
+    <style>
+      .sans { font-family: "Helvetica Neue", "DejaVu Sans", Arial, sans-serif; }
+      .mono { font-family: "DejaVu Sans Mono", Consolas, monospace; }
+    </style>
+    <marker id="arr-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f565e" />
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ea500f" />
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1c6b44" />
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a61b24" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="372" fill="#ffffff" />
+
+  <!-- Perimeter Labels -->
+  <text x="16" y="20" class="sans" font-size="11" font-weight="700" fill="#16181b">(a) On-Premise Plant Security Perimeter</text>
+  <text x="678" y="20" class="sans" font-size="11" font-weight="700" fill="#4f565e">(b) Optional External Cloud</text>
+
+  <!-- Vertical Security Boundary Line -->
+  <line x1="660" y1="10" x2="660" y2="236" stroke="#ea500f" stroke-width="1.6" stroke-dasharray="6 4" />
+
+  <!-- Block 1: Open-World Gate -->
+  <rect x="16" y="38" width="176" height="96" fill="#ffffff" stroke="#1b538d" stroke-width="1.2" />
+  <text x="104" y="57" text-anchor="middle" class="sans" font-size="10.2" font-weight="700" fill="#16181b">Open-World Safety Gate</text>
+  <text x="26" y="76" class="sans" font-size="9" fill="#4f565e">1. Lexical &amp; graph support</text>
+  <text x="26" y="92" class="sans" font-size="9" fill="#4f565e">2. Equipment registry check</text>
+  <text x="26" y="108" class="sans" font-size="9" fill="#4f565e">3. Physics ODE residual bound</text>
+  <text x="104" y="125" text-anchor="middle" class="sans" font-size="8.6" font-style="italic" fill="#1b538d">Uniform across all queries</text>
+
+  <!-- Abstain branch downward -->
+  <line x1="104" y1="134" x2="104" y2="174" stroke="#a61b24" stroke-width="1.2" marker-end="url(#arr-r)" />
+  <text x="112" y="156" class="sans" font-size="8.6" font-style="italic" fill="#a61b24">out of support</text>
+  <rect x="26" y="178" width="156" height="36" fill="#fdf1f2" stroke="#a61b24" stroke-width="1" />
+  <text x="104" y="194" text-anchor="middle" class="sans" font-size="9.4" font-weight="700" fill="#a61b24">Formal Abstention</text>
+  <text x="104" y="207" text-anchor="middle" class="sans" font-size="8.5" fill="#4f565e">Route to engineering review</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="192" y1="86" x2="224" y2="86" stroke="#4f565e" stroke-width="1.3" marker-end="url(#arr-k)" />
+  <text x="208" y="78" text-anchor="middle" class="sans" font-size="8.3" fill="#1c6b44">accept</text>
+
+  <!-- Block 2: Local Edge Tier -->
+  <rect x="228" y="38" width="184" height="96" fill="#f3faf6" stroke="#1c6b44" stroke-width="1.2" />
+  <text x="320" y="57" text-anchor="middle" class="sans" font-size="10.2" font-weight="700" fill="#16181b">Local Edge Reasoning Tier</text>
+  <text x="238" y="76" class="sans" font-size="9" fill="#31363c">• Four-bucket search &amp; graph</text>
+  <text x="238" y="92" class="sans" font-size="9" fill="#31363c">• 6-shot thermal surrogate</text>
+  <text x="238" y="108" class="sans" font-size="9" fill="#31363c">• Tenant-isolated 3B LLM (1.8 GB)</text>
+  <text x="320" y="125" text-anchor="middle" class="sans" font-size="8.6" font-style="italic" fill="#1c6b44">Routine diagnostics stay local</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="412" y1="86" x2="444" y2="86" stroke="#ea500f" stroke-width="1.3" marker-end="url(#arr-o)" />
+  <text x="428" y="78" text-anchor="middle" class="sans" font-size="8.3" fill="#ab3b07">complex</text>
+
+  <!-- Block 3: Privacy & Encryption Gateway -->
+  <rect x="448" y="38" width="194" height="96" fill="#fff8f5" stroke="#ea500f" stroke-width="1.2" />
+  <text x="545" y="57" text-anchor="middle" class="sans" font-size="10.2" font-weight="700" fill="#ab3b07">Privacy &amp; Encryption Gate</text>
+  <text x="458" y="76" class="sans" font-size="9" fill="#16181b">• Reversible RAM placeholders</text>
+  <text x="458" y="92" class="sans" font-size="9" fill="#a61b24">• Irreversible worker redaction</text>
+  <text x="458" y="108" class="sans" font-size="9" fill="#4f565e">• Authenticated envelope cipher</text>
+  <text x="545" y="125" text-anchor="middle" class="mono" font-size="8.3" fill="#1c6b44">900/900 redacted · 0 leaks</text>
+
+  <!-- Cross-boundary arrows -->
+  <line x1="642" y1="68" x2="678" y2="68" stroke="#ea500f" stroke-width="1.4" marker-end="url(#arr-o)" />
+  <line x1="682" y1="108" x2="646" y2="108" stroke="#4f565e" stroke-width="1.3" marker-end="url(#arr-k)" />
+
+  <!-- External Cloud Block -->
+  <rect x="682" y="38" width="202" height="96" fill="#f8f8f7" stroke="#747b82" stroke-width="1" stroke-dasharray="4 3" />
+  <text x="783" y="57" text-anchor="middle" class="sans" font-size="10.2" font-weight="700" fill="#16181b">Frontier Cloud Synthesis</text>
+  <text x="694" y="76" class="sans" font-size="9" fill="#4f565e">• Receives redacted tokens only</text>
+  <text x="694" y="92" class="sans" font-size="9" fill="#4f565e">• Zero plant or operator identities</text>
+  <text x="694" y="108" class="sans" font-size="9" fill="#4f565e">• Graceful local fallback if offline</text>
+  <text x="783" y="125" text-anchor="middle" class="sans" font-size="8.4" font-style="italic" fill="#6b737b">Production adds NER + KMS/HSM</text>
+
+  <!-- RAM Re-hydration node -->
+  <line x1="545" y1="134" x2="545" y2="174" stroke="#4f565e" stroke-width="1.2" marker-end="url(#arr-k)" />
+  <rect x="228" y="178" width="414" height="36" fill="#ffffff" stroke="#4f565e" stroke-width="1" />
+  <text x="435" y="194" text-anchor="middle" class="sans" font-size="9.5" font-weight="700" fill="#16181b">Local RAM Re-Hydration &amp; Immediate Map Purge</text>
+  <text x="435" y="207" text-anchor="middle" class="sans" font-size="8.6" fill="#4f565e">Business identifiers restored strictly in memory; worker data stays scrubbed (0/250)</text>
+
+  <!-- Direct local output down into RAM/Output bar -->
+  <line x1="320" y1="134" x2="320" y2="174" stroke="#1c6b44" stroke-width="1.2" marker-end="url(#arr-g)" />
+
+  <!-- ================= (c) HUMAN-GATED CLOSED LEARNING LOOP ================= -->
+  <line x1="16" y1="240" x2="884" y2="240" stroke="#e2e2de" stroke-width="0.9" />
+  <text x="16" y="260" class="sans" font-size="11" font-weight="700" fill="#16181b">(c) Human-Gated Self-Recurring Continuous Learning Loop</text>
+  <text x="884" y="260" text-anchor="end" class="sans" font-size="9.8" font-style="italic" fill="#1c6b44">Unverified shopfloor transcripts never self-promote</text>
+
+  <!-- Wire from Output down to Learning Loop -->
+  <line x1="435" y1="214" x2="435" y2="270" stroke="#1c6b44" stroke-width="1.3" />
+  <line x1="146" y1="270" x2="435" y2="270" stroke="#1c6b44" stroke-width="1.3" />
+  <line x1="146" y1="270" x2="146" y2="280" stroke="#1c6b44" stroke-width="1.3" marker-end="url(#arr-g)" />
+
+  <!-- Stage 1 -->
+  <rect x="16" y="284" width="260" height="68" fill="#ffffff" stroke="#4f565e" stroke-width="1" />
+  <text x="28" y="303" class="sans" font-size="9.8" font-weight="700" fill="#16181b">1. Structured Capture &amp; Feedback</text>
+  <text x="28" y="320" class="sans" font-size="8.9" fill="#4f565e">• Step-aware situational calibration form</text>
+  <text x="28" y="335" class="sans" font-size="8.9" fill="#4f565e">• Anonymous technician feedback channel</text>
+
+  <line x1="276" y1="318" x2="310" y2="318" stroke="#1c6b44" stroke-width="1.3" marker-end="url(#arr-g)" />
+
+  <!-- Stage 2 -->
+  <rect x="314" y="284" width="260" height="68" fill="#f3faf6" stroke="#1c6b44" stroke-width="1.2" />
+  <text x="326" y="303" class="sans" font-size="9.8" font-weight="700" fill="#1c6b44">2. Management Review Authority</text>
+  <text x="326" y="320" class="sans" font-size="8.9" fill="#31363c">• Engineering / QA validates root cause</text>
+  <text x="326" y="335" class="sans" font-size="8.9" fill="#31363c">• Filters flawed workarounds; audit logged</text>
+
+  <line x1="574" y1="318" x2="608" y2="318" stroke="#ea500f" stroke-width="1.3" marker-end="url(#arr-o)" />
+
+  <!-- Stage 3 -->
+  <rect x="612" y="284" width="272" height="68" fill="#fff8f5" stroke="#ea500f" stroke-width="1.1" />
+  <text x="624" y="303" class="sans" font-size="9.8" font-weight="700" fill="#ab3b07">3. Dual-Speed Memory &amp; Replay</text>
+  <text x="624" y="320" class="sans" font-size="8.9" fill="#31363c">• Instant 4-bucket &amp; graph update (0 retrain)</text>
+  <text x="624" y="335" class="sans" font-size="8.9" fill="#31363c">• Replay refresh (K=25) &amp; regression gate</text>
+</svg>

@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 368" width="900" height="368">
+  <defs>
+    <style>
+      .sans { font-family: "Helvetica Neue", "DejaVu Sans", Arial, sans-serif; }
+      .mono { font-family: "DejaVu Sans Mono", Consolas, monospace; }
+    </style>
+    <marker id="arr-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f565e" />
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ea500f" />
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a61b24" />
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1c6b44" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="368" fill="#ffffff" />
+
+  <!-- Column Headers -->
+  <text x="16" y="22" class="sans" font-size="11.2" font-weight="700" fill="#16181b">(a) Read-Only Factory Sources</text>
+  <text x="310" y="22" class="sans" font-size="11.2" font-weight="700" fill="#16181b">(b) Alignment &amp; 4-Bucket Index</text>
+  <text x="628" y="22" class="sans" font-size="11.2" font-weight="700" fill="#16181b">(c) Typed Causal Property Graph</text>
+
+  <!-- Subtle column dividers -->
+  <line x1="286" y1="32" x2="286" y2="294" stroke="#e2e2de" stroke-width="0.9" />
+  <line x1="604" y1="32" x2="604" y2="294" stroke="#e2e2de" stroke-width="0.9" />
+
+  <!-- ================= (a) READ-ONLY SOURCES ================= -->
+  <rect x="16" y="42" width="242" height="50" fill="#ffffff" stroke="#4f565e" stroke-width="1" />
+  <line x1="16" y1="42" x2="16" y2="92" stroke="#1b538d" stroke-width="3" />
+  <text x="28" y="61" class="sans" font-size="10.4" font-weight="700" fill="#16181b">Normative Standards</text>
+  <text x="28" y="77" class="sans" font-size="9.2" fill="#4f565e">35-step map, 28 error modes, catalogs</text>
+
+  <rect x="16" y="106" width="242" height="50" fill="#ffffff" stroke="#4f565e" stroke-width="1" />
+  <line x1="16" y1="106" x2="16" y2="156" stroke="#ea500f" stroke-width="3" />
+  <text x="28" y="125" class="sans" font-size="10.4" font-weight="700" fill="#16181b">ERP &amp; Process-Step Logs</text>
+  <text x="28" y="141" class="sans" font-size="9.2" fill="#4f565e">1,372 orders, 941 delays, rework loops</text>
+
+  <rect x="16" y="170" width="242" height="50" fill="#ffffff" stroke="#4f565e" stroke-width="1" />
+  <line x1="16" y1="170" x2="16" y2="220" stroke="#715000" stroke-width="3" />
+  <text x="28" y="189" class="sans" font-size="10.4" font-weight="700" fill="#16181b">Human Shift Notes &amp; Voice</text>
+  <text x="28" y="205" class="sans" font-size="9.2" fill="#4f565e">995 protocols, 1,421 scrubbed notes</text>
+
+  <rect x="16" y="234" width="242" height="50" fill="#ffffff" stroke="#4f565e" stroke-width="1" />
+  <line x1="16" y1="234" x2="16" y2="284" stroke="#1c6b44" stroke-width="3" />
+  <text x="28" y="253" class="sans" font-size="10.4" font-weight="700" fill="#16181b">Machine &amp; CMM Telemetry</text>
+  <text x="28" y="269" class="sans" font-size="9.2" fill="#4f565e">19,792 press cycles, 34,834 CMM scans</text>
+
+  <!-- Connector (a) -> (b) -->
+  <line x1="258" y1="163" x2="306" y2="163" stroke="#ea500f" stroke-width="1.4" marker-end="url(#arr-o)" />
+
+  <!-- ================= (b) ALIGNMENT & 4-BUCKET INDEX ================= -->
+  <rect x="310" y="42" width="270" height="106" fill="#fff8f5" stroke="#ea500f" stroke-width="1.1" />
+  <text x="322" y="60" class="sans" font-size="10.2" font-weight="700" fill="#ab3b07">Six-Question Alignment (n = 4,294 pairs)</text>
+  <text x="322" y="78" class="sans" font-size="9.2" fill="#16181b">Q1 Detection mode</text>
+  <text x="454" y="78" class="sans" font-size="9.2" fill="#16181b">Q4 Blocked milestones</text>
+  <text x="322" y="94" class="sans" font-size="9.2" fill="#16181b">Q2 Physical location</text>
+  <text x="454" y="94" class="sans" font-size="9.2" fill="#16181b">Q5 EUR &amp; KPI impact</text>
+  <text x="322" y="110" class="sans" font-size="9.2" fill="#16181b">Q3 Process step / OOD</text>
+  <text x="454" y="110" class="sans" font-size="9.2" fill="#16181b">Q6 Verified root cause</text>
+  <line x1="322" y1="120" x2="568" y2="120" stroke="#f2c4ae" stroke-width="0.9" />
+  <text x="322" y="136" class="sans" font-size="9.2" fill="#4f565e">Paired 1:1 with refuted tries, proven fix, trade-off &amp; sign-off</text>
+
+  <line x1="445" y1="148" x2="445" y2="170" stroke="#4f565e" stroke-width="1.2" marker-end="url(#arr-k)" />
+
+  <!-- Partitioned 4-Bucket Bar Chart (Clean Scientific Distribution) -->
+  <text x="310" y="185" class="sans" font-size="10" font-weight="700" fill="#16181b">Four-Bucket Local Index (10,678 docs, 7.3 ms)</text>
+
+  <!-- B1 -->
+  <text x="310" y="206" class="sans" font-size="9.2" fill="#16181b">B1 Standards</text>
+  <rect x="422" y="197" width="4" height="10" fill="#1b538d" />
+  <text x="432" y="206" class="mono" font-size="8.8" fill="#4f565e">86</text>
+
+  <!-- B2 -->
+  <text x="310" y="229" class="sans" font-size="9.2" fill="#16181b">B2 ERP &amp; Process</text>
+  <rect x="422" y="220" width="120" height="10" fill="#ea500f" />
+  <text x="548" y="229" class="mono" font-size="8.8" fill="#4f565e">5,666</text>
+
+  <!-- B3 -->
+  <text x="310" y="252" class="sans" font-size="9.2" fill="#16181b">B3 Shift Notes</text>
+  <rect x="422" y="243" width="51" height="10" fill="#715000" />
+  <text x="479" y="252" class="mono" font-size="8.8" fill="#4f565e">2,416</text>
+
+  <!-- B4 -->
+  <text x="310" y="275" class="sans" font-size="9.2" fill="#16181b">B4 Machine &amp; CMM</text>
+  <rect x="422" y="266" width="53" height="10" fill="#1c6b44" />
+  <text x="481" y="275" class="mono" font-size="8.8" fill="#4f565e">2,510</text>
+
+  <!-- Connector (b) -> (c) -->
+  <line x1="580" y1="163" x2="624" y2="163" stroke="#ea500f" stroke-width="1.4" marker-end="url(#arr-o)" />
+
+  <!-- ================= (c) DIRECTED CAUSAL GRAPH ================= -->
+  <text x="628" y="42" class="sans" font-size="9.2" font-style="italic" fill="#4f565e">4,580 train nodes, 24,606 typed edges (5.1 ms traversal)</text>
+
+  <rect x="676" y="56" width="160" height="32" rx="16" fill="#ffffff" stroke="#16181b" stroke-width="1.1" />
+  <text x="756" y="76" text-anchor="middle" class="sans" font-size="10" font-weight="700" fill="#16181b">Step 25 · Sampling</text>
+
+  <line x1="756" y1="88" x2="756" y2="118" stroke="#4f565e" stroke-width="1.2" marker-end="url(#arr-k)" />
+  <text x="764" y="106" class="sans" font-size="8.6" font-style="italic" fill="#4f565e">triggers</text>
+
+  <rect x="656" y="122" width="200" height="38" rx="4" fill="#fdf1f2" stroke="#a61b24" stroke-width="1.2" />
+  <text x="756" y="138" text-anchor="middle" class="sans" font-size="10" font-weight="700" fill="#a61b24">Fault: Flash &amp; Slow Settle</text>
+  <text x="756" y="152" text-anchor="middle" class="sans" font-size="8.8" fill="#4f565e">CMM +5.4 μm (out of spec)</text>
+
+  <!-- Fork edges with semantic labels -->
+  <line x1="712" y1="160" x2="690" y2="198" stroke="#a61b24" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr-r)" />
+  <text x="658" y="182" class="sans" font-size="8.5" font-style="italic" fill="#a61b24">refuted</text>
+
+  <line x1="800" y1="160" x2="822" y2="198" stroke="#1c6b44" stroke-width="1.3" marker-end="url(#arr-g)" />
+  <text x="822" y="182" class="sans" font-size="8.5" font-style="italic" fill="#1c6b44">validated</text>
+
+  <rect x="626" y="202" width="122" height="44" fill="#ffffff" stroke="#a61b24" stroke-width="1" stroke-dasharray="3 2" />
+  <text x="687" y="220" text-anchor="middle" class="sans" font-size="9.5" font-weight="700" fill="#a61b24">+90 bar hold</text>
+  <text x="687" y="235" text-anchor="middle" class="sans" font-size="8.6" fill="#4f565e">Flash worsened</text>
+
+  <rect x="764" y="202" width="122" height="44" fill="#f3faf6" stroke="#1c6b44" stroke-width="1.2" />
+  <text x="825" y="220" text-anchor="middle" class="sans" font-size="9.5" font-weight="700" fill="#1c6b44">Step 22 Spotting</text>
+  <text x="825" y="235" text-anchor="middle" class="sans" font-size="8.6" fill="#1c6b44">+ 4 h thermal soak</text>
+
+  <text x="756" y="272" text-anchor="middle" class="sans" font-size="8.9" fill="#4f565e">Includes open-world unknown slots &amp; approval status</text>
+
+  <!-- ================= CLEAN TIMELINE AXIS (ZERO DARK BANNER) ================= -->
+  <line x1="16" y1="306" x2="884" y2="306" stroke="#e2e2de" stroke-width="0.9" />
+  <text x="16" y="326" class="sans" font-size="9.8" font-weight="700" fill="#16181b">Walk-Forward Temporal Split:</text>
+
+  <!-- Axis line -->
+  <line x1="200" y1="336" x2="880" y2="336" stroke="#16181b" stroke-width="1.2" />
+  <rect x="200" y="331" width="424" height="10" fill="#16181b" fill-opacity="0.12" />
+  <rect x="628" y="331" width="252" height="10" fill="#ea500f" fill-opacity="0.18" />
+  <line x1="626" y1="322" x2="626" y2="352" stroke="#ea500f" stroke-width="1.8" />
+
+  <text x="412" y="356" text-anchor="middle" class="sans" font-size="9.2" fill="#16181b">2012–2019 System Construction (859 molds, 2,773 errors)</text>
+  <text x="754" y="356" text-anchor="middle" class="sans" font-size="9.2" font-weight="600" fill="#ab3b07">2020–2024 Held-Out Test (513 molds, 0 overlap)</text>
+</svg>

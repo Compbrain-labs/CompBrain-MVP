@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "CompBrain MVP: Causal Process Mining and Physics-Informed Operational Memory for Industrial Manufacturing"
+message: "If you use this benchmark, evaluation harness, or paper artifacts, please cite this work."
+type: software
+authors:
+  - family-names: "Spenlen"
+    given-names: "Paul"
+    affiliation: "Compbrain-labs"
+  - family-names: "Mertens"
+    given-names: "Christopher"
+    affiliation: "Compbrain-labs"
+repository-code: "https://github.com/Compbrain-labs/CompBrain-MVP"
+license: Apache-2.0
+version: "0.1.0"
+date-released: "2026-11-30"
+keywords:
+  - causal process mining
+  - physics-informed neural networks
+  - industrial knowledge graphs
+  - open-world abstention
+  - precision manufacturing
+  - reproducible benchmark

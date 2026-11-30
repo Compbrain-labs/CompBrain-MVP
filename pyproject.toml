@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "compbrain-benchmark"
+version = "0.1.0"
+description = "Public evaluation harness, baselines, anonymized synthetic PrecisionMold benchmark, and reproducible paper verification for CompBrain MVP."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+authors = [
+    { name = "Paul Spenlen" },
+    { name = "Christopher Mertens" },
+]
+dependencies = [
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+compbrain-verify = "compbrain_benchmark.verify_paper:main"
+compbrain-score = "compbrain_benchmark.scoring:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["compbrain_benchmark*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"

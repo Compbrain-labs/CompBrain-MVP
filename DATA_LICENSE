@@ -1,0 +1,19 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 Compbrain-labs (Paul Spenlen, Christopher Mertens)
+
+The synthetic PrecisionMold AG / PMB-Plant-A benchmark datasets (under `benchmark/`
+and the `v0.1.0` SQLite release archive), raw experimental output logs (`outputs/`),
+and paper figures/tables (`paper/`) are licensed under the Creative Commons
+Attribution 4.0 International License.
+
+You are free to:
+  - Share — copy and redistribute the material in any medium or format
+  - Adapt — remix, transform, and build upon the material for any purpose,
+    even commercially.
+
+Under the following terms:
+  - Attribution — You must give appropriate credit (see `CITATION.cff`), provide
+    a link to the license, and indicate if changes were made.
+
+Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode

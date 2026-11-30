@@ -1,0 +1,33 @@
+{
+  "release_tag": "v0.1.0",
+  "archive_name": "precisionmold-sqlite-v0.1.0.tar.gz",
+  "archive_sha256": "ee1cbf8bf9e7a8d6c8b2f15377f523aa5da30664321962f683c105b1db8c5f0b",
+  "archive_size_bytes": 18720093,
+  "included_databases": [
+    {
+      "db": "welt",
+      "tables_scrubbed": 9,
+      "rows_updated": 33332,
+      "size_mb": 66.23
+    },
+    {
+      "db": "modell",
+      "tables_scrubbed": 5,
+      "rows_updated": 17,
+      "size_mb": 0.18
+    },
+    {
+      "db": "katalog",
+      "tables_scrubbed": 11,
+      "rows_updated": 5767,
+      "size_mb": 2.72
+    },
+    {
+      "db": "betrieb",
+      "tables_scrubbed": 1,
+      "rows_updated": 19929,
+      "size_mb": 29.64
+    }
+  ],
+  "provenance": "100% synthetic anonymized composite precision-moldmaking benchmark (PrecisionMold AG / PMB-Plant-A)."
+}

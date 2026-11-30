@@ -1,0 +1,3953 @@
+{
+  "schema_version": "1.0.0",
+  "company": "PrecisionMold AG / PMB-Plant-A",
+  "source_db": "modell.sqlite (read-only)",
+  "step_count": 35,
+  "milestone_count": 10,
+  "error_class_count": 28,
+  "active_modalities": [
+    "erp_ocel_event",
+    "euromap63_plc",
+    "cmm_micrometer",
+    "CNC-Ctrl-A_alarm",
+    "shopfloor_text",
+    "synthetic_speech_transcript"
+  ],
+  "placeholder_modalities": [
+    "acoustic_spindle_sound",
+    "inline_vision_camera"
+  ],
+  "open_world_slots": [
+    "UNKNOWN_STEP",
+    "UNKNOWN_COMPONENT",
+    "UNKNOWN_ERROR_MODE"
+  ],
+  "modality_registry": {
+    "active": {
+      "erp_ocel_event": {
+        "status": "active",
+        "source": "welt.ocel_event / welt.vorgaenge / welt.verzoegerungen / welt.bestellungen",
+        "description": "Object-centric ERP process lifecycle, milestone transitions, delays, and procurement events."
+      },
+      "euromap63_plc": {
+        "status": "active",
+        "source": "welt.zyklusdaten_fat / betrieb.dokumente (quelle='maschine')",
+        "description": "Injection-molding press cycle telemetry (cycle time, injection pressure, cushion, shot weight, mold temp)."
+      },
+      "cmm_micrometer": {
+        "status": "active",
+        "source": "welt.messungen",
+        "description": "Coordinate Measuring Machine (CMM-OEM-A/CMM-OEM-B) micrometer feature deviations against 5 um tolerance."
+      },
+      "CNC-Ctrl-A_alarm": {
+        "status": "active",
+        "source": "welt.maschinen_alarme / katalog.cnc_controller_alarms",
+        "description": "CNC-Ctrl-A CNC-640 CNC controller alarm codes, fault groups, and recovery prescriptions."
+      },
+      "shopfloor_text": {
+        "status": "active",
+        "source": "betrieb.dokumente (quelle in {'shopfloor','zeichnung','maildir'})",
+        "description": "Shopfloor shift notes, engineering change notices, and operational correspondence."
+      },
+      "synthetic_speech_transcript": {
+        "status": "active_synthetic_text_only",
+        "source": "data/overlays/synthetic_transcripts.jsonl",
+        "description": "Grounded text-only synthetic human execution transcripts (no raw audio) capturing shopfloor forks."
+      }
+    },
+    "placeholders": {
+      "acoustic_spindle_sound": {
+        "status": "placeholder_no_live_stream",
+        "target_departments": [
+          "G1",
+          "G2",
+          "G3"
+        ],
+        "target_step_ids": [
+          13,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "schema_ready_fields": [
+          "spindle_rpm",
+          "fft_chatter_band_hz",
+          "rms_db",
+          "bearing_anomaly_score"
+        ],
+        "description": "Named architectural placeholder for future HSC/EDM spindle acoustic chatter & tool-breakage microphones."
+      },
+      "inline_vision_camera": {
+        "status": "placeholder_no_live_stream",
+        "target_departments": [
+          "G4",
+          "G5",
+          "G6",
+          "G7"
+        ],
+        "target_step_ids": [
+          20,
+          21,
+          22,
+          25,
+          26,
+          27,
+          29
+        ],
+        "schema_ready_fields": [
+          "camera_id",
+          "surface_defect_mask",
+          "flash_mm",
+          "short_shot_prob"
+        ],
+        "description": "Named architectural placeholder for future optical surface-polish, parting-line flash, and molded-part cameras."
+      }
+    }
+  },
+  "open_world_nodes": {
+    "UNKNOWN_STEP": {
+      "node_id": "UNKNOWN_STEP",
+      "step_id": "UNKNOWN_STEP",
+      "phase": "UNKNOWN",
+      "owner_dept": "A8",
+      "escalation_targets": [
+        "A8",
+        "A1"
+      ],
+      "description": "Open-world process-map sentinel for anomalous events occurring outside steps 1..35."
+    },
+    "UNKNOWN_COMPONENT": {
+      "node_id": "UNKNOWN_COMPONENT",
+      "component_id": "UNKNOWN_COMPONENT",
+      "escalation_targets": [
+        "A2",
+        "A8"
+      ],
+      "description": "Open-world physical-asset sentinel preventing closed-world hallucination on uncataloged parts/sensors."
+    },
+    "UNKNOWN_ERROR_MODE": {
+      "node_id": "UNKNOWN_ERROR_MODE",
+      "error_class_id": "UNKNOWN_ERROR_MODE",
+      "default_action_class": "escalate_unknown",
+      "escalation_targets": [
+        "A8",
+        "A1"
+      ],
+      "description": "Open-world failure-class sentinel for novel fault signatures outside S-01..S-28 requiring management/QS review."
+    }
+  },
+  "phases": [
+    {
+      "phase_code": "A",
+      "phase_name": "A Anfrage",
+      "step_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "milestones": [
+        "Auftragseingang"
+      ]
+    },
+    {
+      "phase_code": "B",
+      "phase_name": "B Konstruktion",
+      "step_ids": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "milestones": [
+        "Konstruktion",
+        "Designfreigabe Kunde",
+        "Materialbestellung"
+      ]
+    },
+    {
+      "phase_code": "C",
+      "phase_name": "C Fertigung",
+      "step_ids": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "milestones": [
+        "Zerspanung",
+        "Erodieren",
+        "Montage/Tuschieren"
+      ]
+    },
+    {
+      "phase_code": "D",
+      "phase_name": "D Bemusterung",
+      "step_ids": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "milestones": [
+        "Bemusterung/Einfahren",
+        "FAT/Abnahme"
+      ]
+    },
+    {
+      "phase_code": "E",
+      "phase_name": "E Versand",
+      "step_ids": [
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "milestones": [
+        "Versand"
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "milestone_nr": 1,
+      "milestone": "Auftragseingang",
+      "step_id": 6,
+      "phase": "A Anfrage",
+      "owner_dept": "A4",
+      "time_window_rel": [
+        0.0,
+        0.02
+      ],
+      "cumulative_cost_share": 0.01
+    },
+    {
+      "milestone_nr": 2,
+      "milestone": "Konstruktion",
+      "step_id": 8,
+      "phase": "B Konstruktion",
+      "owner_dept": "A2",
+      "time_window_rel": [
+        0.02,
+        0.25
+      ],
+      "cumulative_cost_share": 0.1
+    },
+    {
+      "milestone_nr": 3,
+      "milestone": "Designfreigabe Kunde",
+      "step_id": 9,
+      "phase": "B Konstruktion",
+      "owner_dept": "A4",
+      "time_window_rel": [
+        0.25,
+        0.28
+      ],
+      "cumulative_cost_share": 0.11
+    },
+    {
+      "milestone_nr": 4,
+      "milestone": "Materialbestellung",
+      "step_id": 11,
+      "phase": "B Konstruktion",
+      "owner_dept": "A7",
+      "time_window_rel": [
+        0.28,
+        0.32
+      ],
+      "cumulative_cost_share": 0.39
+    },
+    {
+      "milestone_nr": 5,
+      "milestone": "Zerspanung",
+      "step_id": 15,
+      "phase": "C Fertigung",
+      "owner_dept": "G1",
+      "time_window_rel": [
+        0.32,
+        0.58
+      ],
+      "cumulative_cost_share": 0.61
+    },
+    {
+      "milestone_nr": 6,
+      "milestone": "Erodieren",
+      "step_id": 17,
+      "phase": "C Fertigung",
+      "owner_dept": "G3",
+      "time_window_rel": [
+        0.48,
+        0.72
+      ],
+      "cumulative_cost_share": 0.75
+    },
+    {
+      "milestone_nr": 7,
+      "milestone": "Montage/Tuschieren",
+      "step_id": 22,
+      "phase": "C Fertigung",
+      "owner_dept": "G4",
+      "time_window_rel": [
+        0.68,
+        0.86
+      ],
+      "cumulative_cost_share": 0.9
+    },
+    {
+      "milestone_nr": 8,
+      "milestone": "Bemusterung/Einfahren",
+      "step_id": 25,
+      "phase": "D Bemusterung",
+      "owner_dept": "G6",
+      "time_window_rel": [
+        0.86,
+        0.95
+      ],
+      "cumulative_cost_share": 0.97
+    },
+    {
+      "milestone_nr": 9,
+      "milestone": "FAT/Abnahme",
+      "step_id": 29,
+      "phase": "D Bemusterung",
+      "owner_dept": "G6",
+      "time_window_rel": [
+        0.95,
+        1.0
+      ],
+      "cumulative_cost_share": 1.0
+    },
+    {
+      "milestone_nr": 10,
+      "milestone": "Versand",
+      "step_id": 31,
+      "phase": "E Versand",
+      "owner_dept": "G9",
+      "time_window_rel": [
+        1.0,
+        1.03
+      ],
+      "cumulative_cost_share": 1.0
+    }
+  ],
+  "steps": [
+    {
+      "step_id": 1,
+      "step_code": "STEP-01",
+      "name": "Kundenanfrage",
+      "phase": "A Anfrage",
+      "phase_code": "A",
+      "owner_dept": "A6",
+      "owner_dept_name": "Vertrieb + Innendienst",
+      "owner_role": "Vertriebsingenieur",
+      "site_side": "Buero",
+      "milestone": null,
+      "is_milestone_gate": false,
+      "time_window_rel": null,
+      "cumulative_cost_share": null,
+      "entry_artifacts": [
+        "customer_rfq"
+      ],
+      "exit_artifacts": [
+        "anfrage",
+        "bauteilmodell"
+      ],
+      "success_exit_event": "step_01_kundenanfrage_completed",
+      "fail_exit_modes": [
+        {
+          "error_class_id": "S-26",
+          "name": "Kunde antwortet verzoegert",
+          "category": "projekt",
+          "impact_type": "entscheidung_spaeter",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.angebote",
+          "default_action_class": "customer_change_order"
+        }
+      ],
+      "detection_modalities": [
+        "erp_ocel_event"
+      ],
+      "placeholder_modalities": [],
+      "communication_rules": [
+        {
+          "verteiler_id": "V-01",
+          "trigger": "Kundenanfrage geht ein",
+          "from": "Kunde",
+          "to": "A6",
+          "cc": "A4",
+          "cc_mandatory": false,
+          "secondary_record": "CRM-Anfrage",
+          "concentration_risk": false
+        }
+      ],
+      "next_step_id": 2
+    },
+    {
+      "step_id": 2,
+      "step_code": "STEP-02",
+      "name": "Machbarkeitspruefung",
+      "phase": "A Anfrage",
+      "phase_code": "A",
+      "owner_dept": "A2",
+      "owner_dept_name": "Konstruktion",
+      "owner_role": "Konstrukteur",
+      "site_side": "Buero",
+      "milestone": null,
+      "is_milestone_gate": false,
+      "time_window_rel": null,
+      "cumulative_cost_share": null,
+      "entry_artifacts": [
+        "anfrage",
+        "bauteilmodell"
+      ],
+      "exit_artifacts": [
+        "machbarkeitsbericht"
+      ],
+      "success_exit_event": "step_02_machbarkeitspruefung_completed",
+      "fail_exit_modes": [
+        {
+          "error_class_id": "S-26",
+          "name": "Kunde antwortet verzoegert",
+          "category": "projekt",
+          "impact_type": "entscheidung_spaeter",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.angebote",
+          "default_action_class": "customer_change_order"
+        },
+        {
+          "error_class_id": "S-27",
+          "name": "Kapazitaetsabstimmung mit Schwesterwerk",
+          "category": "projekt",
+          "impact_type": "arbeit_teilweise_verlagert",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.stoerereignisse",
+          "default_action_class": "external_press_trial"
+        }
+      ],
+      "detection_modalities": [
+        "erp_ocel_event"
+      ],
+      "placeholder_modalities": [],
+      "communication_rules": [],
+      "next_step_id": 3
+    },
+    {
+      "step_id": 3,
+      "step_code": "STEP-03",
+      "name": "Vorkalkulation",
+      "phase": "A Anfrage",
+      "phase_code": "A",
+      "owner_dept": "A6",
+      "owner_dept_name": "Vertrieb + Innendienst",
+      "owner_role": "Vertriebsingenieur",
+      "site_side": "Buero",
+      "milestone": null,
+      "is_milestone_gate": false,
+      "time_window_rel": null,
+      "cumulative_cost_share": null,
+      "entry_artifacts": [
+        "machbarkeitsbericht"
+      ],
+      "exit_artifacts": [
+        "kalkulationsblatt"
+      ],
+      "success_exit_event": "step_03_vorkalkulation_completed",
+      "fail_exit_modes": [
+        {
+          "error_class_id": "S-23",
+          "name": "Protokoll nennt eine Zahl aus dem Gedaechtnis",
+          "category": "kommunikation",
+          "impact_type": "zahl_weicht_ab",
+          "loopback_to_step_id": null,
+          "visible_in": "mess.abschluss",
+          "default_action_class": "parameter_retune"
+        }
+      ],
+      "detection_modalities": [
+        "erp_ocel_event"
+      ],
+      "placeholder_modalities": [],
+      "communication_rules": [],
+      "next_step_id": 4
+    },
+    {
+      "step_id": 4,
+      "step_code": "STEP-04",
+      "name": "Angebot",
+      "phase": "A Anfrage",
+      "phase_code": "A",
+      "owner_dept": "A6",
+      "owner_dept_name": "Vertrieb + Innendienst",
+      "owner_role": "Vertriebsingenieur",
+      "site_side": "Buero",
+      "milestone": null,
+      "is_milestone_gate": false,
+      "time_window_rel": null,
+      "cumulative_cost_share": null,
+      "entry_artifacts": [
+        "kalkulationsblatt"
+      ],
+      "exit_artifacts": [
+        "angebot"
+      ],
+      "success_exit_event": "step_04_angebot_completed",
+      "fail_exit_modes": [
+        {
+          "error_class_id": "S-21",
+          "name": "CC vergessen",
+          "category": "kommunikation",
+          "impact_type": "information_bleibt_bei_einer_person",
+          "loopback_to_step_id": null,
+          "visible_in": "modell.verteiler",
+          "default_action_class": "parameter_retune"
+        },
+        {
+          "error_class_id": "S-26",
+          "name": "Kunde antwortet verzoegert",
+          "category": "projekt",
+          "impact_type": "entscheidung_spaeter",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.angebote",
+          "default_action_class": "customer_change_order"
+        }
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "shopfloor_text"
+      ],
+      "placeholder_modalities": [],
+      "communication_rules": [
+        {
+          "verteiler_id": "V-02",
+          "trigger": "Angebot an den Kunden",
+          "from": "A6",
+          "to": "Kunde",
+          "cc": "A4|A9",
+          "cc_mandatory": true,
+          "secondary_record": "Angebot im ERP",
+          "concentration_risk": false
+        },
+        {
+          "verteiler_id": "V-03",
+          "trigger": "Freigabe eines Angebots ueber 500 kEUR",
+          "from": "A6",
+          "to": "A1",
+          "cc": "A9",
+          "cc_mandatory": true,
+          "secondary_record": "keiner",
+          "concentration_risk": true
+        }
+      ],
+      "next_step_id": 5
+    },
+    {
+      "step_id": 5,
+      "step_code": "STEP-05",
+      "name": "Technische Klaerungsrunden",
+      "phase": "A Anfrage",
+      "phase_code": "A",
+      "owner_dept": "A2",
+      "owner_dept_name": "Konstruktion",
+      "owner_role": "Konstrukteur",
+      "site_side": "Buero",
+      "milestone": null,
+      "is_milestone_gate": false,
+      "time_window_rel": null,
+      "cumulative_cost_share": null,
+      "entry_artifacts": [
+        "angebot"
+      ],
+      "exit_artifacts": [
+        "markierte_pdf",
+        "revisionen"
+      ],
+      "success_exit_event": "step_05_technische_klaerungsrunden_completed",
+      "fail_exit_modes": [
+        {
+          "error_class_id": "S-22",
+          "name": "Nachricht an falschen Empfaenger",
+          "category": "kommunikation",
+          "impact_type": "verzoegerung_bis_bemerkt",
+          "loopback_to_step_id": null,
+          "visible_in": null,
+          "default_action_class": "parameter_retune"
+        },
+        {
+          "error_class_id": "S-26",
+          "name": "Kunde antwortet verzoegert",
+          "category": "projekt",
+          "impact_type": "entscheidung_spaeter",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.angebote",
+          "default_action_class": "customer_change_order"
+        }
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "shopfloor_text",
+        "synthetic_speech_transcript"
+      ],
+      "placeholder_modalities": [],
+      "communication_rules": [],
+      "next_step_id": 6
+    },
+    {
+      "step_id": 6,
+      "step_code": "STEP-06",
+      "name": "Bestellung, Auftragsbestaetigung, Kickoff",
+      "phase": "A Anfrage",
+      "phase_code": "A",
+      "owner_dept": "A4",
+      "owner_dept_name": "Projektmanagement",
+      "owner_role": "Projektleiter",
+      "site_side": "Buero",
+      "milestone": "Auftragseingang",
+      "is_milestone_gate": true,
+      "time_window_rel": [
+        0.0,
+        0.02
+      ],
+      "cumulative_cost_share": 0.01,
+      "entry_artifacts": [
+        "markierte_pdf",
+        "revisionen"
+      ],
+      "exit_artifacts": [
+        "ab",
+        "kickoff_protokoll"
+      ],
+      "success_exit_event": "ocel:Auftragseingang",
+      "fail_exit_modes": [
+        {
+          "error_class_id": "S-21",
+          "name": "CC vergessen",
+          "category": "kommunikation",
+          "impact_type": "information_bleibt_bei_einer_person",
+          "loopback_to_step_id": null,
+          "visible_in": "modell.verteiler",
+          "default_action_class": "parameter_retune"
+        },
+        {
+          "error_class_id": "S-23",
+          "name": "Protokoll nennt eine Zahl aus dem Gedaechtnis",
+          "category": "kommunikation",
+          "impact_type": "zahl_weicht_ab",
+          "loopback_to_step_id": null,
+          "visible_in": "mess.abschluss",
+          "default_action_class": "parameter_retune"
+        }
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "shopfloor_text"
+      ],
+      "placeholder_modalities": [],
+      "communication_rules": [
+        {
+          "verteiler_id": "V-04",
+          "trigger": "Absage des Kunden mit Absagegrund",
+          "from": "Kunde",
+          "to": "A6",
+          "cc": null,
+          "cc_mandatory": false,
+          "secondary_record": "keiner",
+          "concentration_risk": true
+        },
+        {
+          "verteiler_id": "V-05",
+          "trigger": "Kickoff-Einladung nach Auftragseingang",
+          "from": "A4",
+          "to": "A2|A3|A5|A7",
+          "cc": "A1|A6",
+          "cc_mandatory": true,
+          "secondary_record": "Kickoff-Protokoll",
+          "concentration_risk": false
+        }
+      ],
+      "next_step_id": 7
+    },
+    {
+      "step_id": 7,
+      "step_code": "STEP-07",
+      "name": "Werkzeugkonzept",
+      "phase": "B Konstruktion",
+      "phase_code": "B",
+      "owner_dept": "A2",
+      "owner_dept_name": "Konstruktion",
+      "owner_role": "Konstrukteur",
+      "site_side": "Buero",
+      "milestone": null,
+      "is_milestone_gate": false,
+      "time_window_rel": null,
+      "cumulative_cost_share": null,
+      "entry_artifacts": [
+        "ab",
+        "kickoff_protokoll"
+      ],
+      "exit_artifacts": [
+        "konzeptzeichnung"
+      ],
+      "success_exit_event": "step_07_werkzeugkonzept_completed",
+      "fail_exit_modes": [
+        {
+          "error_class_id": "S-03",
+          "name": "Austritt",
+          "category": "person",
+          "impact_type": "stelle_unbesetzt",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.ereignisse",
+          "default_action_class": "capacity_reroute"
+        }
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "shopfloor_text"
+      ],
+      "placeholder_modalities": [],
+      "communication_rules": [],
+      "next_step_id": 8
+    },
+    {
+      "step_id": 8,
+      "step_code": "STEP-08",
+      "name": "Formaufbau",
+      "phase": "B Konstruktion",
+      "phase_code": "B",
+      "owner_dept": "A2",
+      "owner_dept_name": "Konstruktion",
+      "owner_role": "Konstrukteur",
+      "site_side": "Buero",
+      "milestone": "Konstruktion",
+      "is_milestone_gate": true,
+      "time_window_rel": [
+        0.02,
+        0.25
+      ],
+      "cumulative_cost_share": 0.1,
+      "entry_artifacts": [
+        "konzeptzeichnung"
+      ],
+      "exit_artifacts": [
+        "3d_modell",
+        "einzelteilzeichnungen"
+      ],
+      "success_exit_event": "ocel:Konstruktion",
+      "fail_exit_modes": [
+        {
+          "error_class_id": "S-16",
+          "name": "Fehlerhaftes Modelldesign",
+          "category": "fertigung",
+          "impact_type": "projekt_spaeter",
+          "loopback_to_step_id": 8,
+          "visible_in": "welt.verzoegerungen",
+          "default_action_class": "cad_revision_internal"
+        },
+        {
+          "error_class_id": "S-17",
+          "name": "Aenderungsantrag Kunde",
+          "category": "projekt",
+          "impact_type": "projekt_spaeter",
+          "loopback_to_step_id": 8,
+          "visible_in": "welt.verzoegerungen",
+          "default_action_class": "customer_change_order"
+        }
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "shopfloor_text",
+        "synthetic_speech_transcript"
+      ],
+      "placeholder_modalities": [],
+      "communication_rules": [],
+      "next_step_id": 9
+    },
+    {
+      "step_id": 9,
+      "step_code": "STEP-09",
+      "name": "Designfreigabe durch den Kunden",
+      "phase": "B Konstruktion",
+      "phase_code": "B",
+      "owner_dept": "A4",
+      "owner_dept_name": "Projektmanagement",
+      "owner_role": "Projektleiter",
+      "site_side": "Buero",
+      "milestone": "Designfreigabe Kunde",
+      "is_milestone_gate": true,
+      "time_window_rel": [
+        0.25,
+        0.28
+      ],
+      "cumulative_cost_share": 0.11,
+      "entry_artifacts": [
+        "3d_modell",
+        "einzelteilzeichnungen"
+      ],
+      "exit_artifacts": [
+        "freigabeprotokoll"
+      ],
+      "success_exit_event": "ocel:Designfreigabe Kunde",
+      "fail_exit_modes": [
+        {
+          "error_class_id": "S-17",
+          "name": "Aenderungsantrag Kunde",
+          "category": "projekt",
+          "impact_type": "projekt_spaeter",
+          "loopback_to_step_id": 8,
+          "visible_in": "welt.verzoegerungen",
+          "default_action_class": "customer_change_order"
+        },
+        {
+          "error_class_id": "S-22",
+          "name": "Nachricht an falschen Empfaenger",
+          "category": "kommunikation",
+          "impact_type": "verzoegerung_bis_bemerkt",
+          "loopback_to_step_id": null,
+          "visible_in": null,
+          "default_action_class": "parameter_retune"
+        }
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "shopfloor_text",
+        "synthetic_speech_transcript"
+      ],
+      "placeholder_modalities": [],
+      "communication_rules": [
+        {
+          "verteiler_id": "V-06",
+          "trigger": "Designfreigabe des Kunden",
+          "from": "Kunde",
+          "to": "A4",
+          "cc": "A2",
+          "cc_mandatory": true,
+          "secondary_record": "Freigabeprotokoll",
+          "concentration_risk": false
+        }
+      ],
+      "next_step_id": 10
+    },
+    {
+      "step_id": 10,
+      "step_code": "STEP-10",
+      "name": "Stueckliste",
+      "phase": "B Konstruktion",
+      "phase_code": "B",
+      "owner_dept": "A2",
+      "owner_dept_name": "Konstruktion",
+      "owner_role": "Konstrukteur",
+      "site_side": "Buero",
+      "milestone": null,
+      "is_milestone_gate": false,
+      "time_window_rel": null,
+      "cumulative_cost_share": null,
+      "entry_artifacts": [
+        "freigabeprotokoll"
+      ],
+      "exit_artifacts": [
+        "bom"
+      ],
+      "success_exit_event": "step_10_stueckliste_completed",
+      "fail_exit_modes": [
+        {
+          "error_class_id": "S-17",
+          "name": "Aenderungsantrag Kunde",
+          "category": "projekt",
+          "impact_type": "projekt_spaeter",
+          "loopback_to_step_id": 8,
+          "visible_in": "welt.verzoegerungen",
+          "default_action_class": "customer_change_order"
+        }
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "shopfloor_text"
+      ],
+      "placeholder_modalities": [],
+      "communication_rules": [],
+      "next_step_id": 11
+    },
+    {
+      "step_id": 11,
+      "step_code": "STEP-11",
+      "name": "Bestellungen ausgeloest",
+      "phase": "B Konstruktion",
+      "phase_code": "B",
+      "owner_dept": "A7",
+      "owner_dept_name": "Einkauf",
+      "owner_role": "Einkaeufer",
+      "site_side": "Buero",
+      "milestone": "Materialbestellung",
+      "is_milestone_gate": true,
+      "time_window_rel": [
+        0.28,
+        0.32
+      ],
+      "cumulative_cost_share": 0.39,
+      "entry_artifacts": [
+        "bom"
+      ],
+      "exit_artifacts": [
+        "bestellungen"
+      ],
+      "success_exit_event": "ocel:Materialbestellung",
+      "fail_exit_modes": [
+        {
+          "error_class_id": "S-08",
+          "name": "Engpass Rohstoff",
+          "category": "material",
+          "impact_type": "lieferung_spaeter",
+          "loopback_to_step_id": 11,
+          "visible_in": "welt.bestellungen",
+          "default_action_class": "capacity_reroute"
+        },
+        {
+          "error_class_id": "S-09",
+          "name": "Lieferverzug Lieferant",
+          "category": "lieferung",
+          "impact_type": "lieferung_spaeter",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.bestellungen",
+          "default_action_class": "capacity_reroute"
+        },
+        {
+          "error_class_id": "S-10",
+          "name": "Transportschaden",
+          "category": "lieferung",
+          "impact_type": "ersatzlieferung",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.stoerereignisse",
+          "default_action_class": "capacity_reroute"
+        },
+        {
+          "error_class_id": "S-11",
+          "name": "Falsch- oder Teillieferung",
+          "category": "lieferung",
+          "impact_type": "lieferung_spaeter",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.stoerereignisse",
+          "default_action_class": "capacity_reroute"
+        },
+        {
+          "error_class_id": "S-12",
+          "name": "Zollverzug Drittland",
+          "category": "lieferung",
+          "impact_type": "lieferung_spaeter",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.stoerereignisse",
+          "default_action_class": "capacity_reroute"
+        },
+        {
+          "error_class_id": "S-13",
+          "name": "Verzug aus dem Schwesterwerk Plant-Asia",
+          "category": "lieferung",
+          "impact_type": "lieferung_spaeter",
+          "loopback_to_step_id": 11,
+          "visible_in": "welt.stoerereignisse",
+          "default_action_class": "capacity_reroute"
+        },
+        {
+          "error_class_id": "S-21",
+          "name": "CC vergessen",
+          "category": "kommunikation",
+          "impact_type": "information_bleibt_bei_einer_person",
+          "loopback_to_step_id": null,
+          "visible_in": "modell.verteiler",
+          "default_action_class": "parameter_retune"
+        }
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "shopfloor_text",
+        "synthetic_speech_transcript"
+      ],
+      "placeholder_modalities": [],
+      "communication_rules": [
+        {
+          "verteiler_id": "V-07",
+          "trigger": "Lieferzusage des Lieferanten",
+          "from": "Lieferant",
+          "to": "A7",
+          "cc": "A5",
+          "cc_mandatory": false,
+          "secondary_record": "Bestellung im ERP (Zusagedatum)",
+          "concentration_risk": false
+        },
+        {
+          "verteiler_id": "V-08",
+          "trigger": "Lieferverzug meldet sich an",
+          "from": "Lieferant",
+          "to": "A7",
+          "cc": "A5|A4",
+          "cc_mandatory": false,
+          "secondary_record": "keiner",
+          "concentration_risk": true
+        }
+      ],
+      "next_step_id": 12
+    },
+    {
+      "step_id": 12,
+      "step_code": "STEP-12",
+      "name": "Arbeitsplan, Fertigungsauftraege",
+      "phase": "C Fertigung",
+      "phase_code": "C",
+      "owner_dept": "A5",
+      "owner_dept_name": "Arbeitsvorbereitung",
+      "owner_role": "Arbeitsvorbereiter",
+      "site_side": "Buero",
+      "milestone": null,
+      "is_milestone_gate": false,
+      "time_window_rel": null,
+      "cumulative_cost_share": null,
+      "entry_artifacts": [
+        "bestellungen"
+      ],
+      "exit_artifacts": [
+        "arbeitsplan",
+        "laufkarte"
+      ],
+      "success_exit_event": "step_12_arbeitsplan_fertigungsauftraege_completed",
+      "fail_exit_modes": [
+        {
+          "error_class_id": "S-01",
+          "name": "Krankheit",
+          "category": "person",
+          "impact_type": "kapazitaet_faellt_aus",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.stoerereignisse",
+          "default_action_class": "capacity_reroute"
+        },
+        {
+          "error_class_id": "S-03",
+          "name": "Austritt",
+          "category": "person",
+          "impact_type": "stelle_unbesetzt",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.ereignisse",
+          "default_action_class": "capacity_reroute"
+        },
+        {
+          "error_class_id": "S-04",
+          "name": "Urlaub ueber Plan",
+          "category": "person",
+          "impact_type": "kapazitaet_faellt_aus",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.besetzung",
+          "default_action_class": "capacity_reroute"
+        },
+        {
+          "error_class_id": "S-06",
+          "name": "Jahreswartung",
+          "category": "maschine",
+          "impact_type": "maschine_steht",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.stoerereignisse",
+          "default_action_class": "capacity_reroute"
+        },
+        {
+          "error_class_id": "S-22",
+          "name": "Nachricht an falschen Empfaenger",
+          "category": "kommunikation",
+          "impact_type": "verzoegerung_bis_bemerkt",
+          "loopback_to_step_id": null,
+          "visible_in": null,
+          "default_action_class": "parameter_retune"
+        },
+        {
+          "error_class_id": "S-25",
+          "name": "Kapazitaet Feinschlichten",
+          "category": "fertigung",
+          "impact_type": "projekt_spaeter",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.verzoegerungen",
+          "default_action_class": "capacity_reroute"
+        },
+        {
+          "error_class_id": "S-27",
+          "name": "Kapazitaetsabstimmung mit Schwesterwerk",
+          "category": "projekt",
+          "impact_type": "arbeit_teilweise_verlagert",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.stoerereignisse",
+          "default_action_class": "external_press_trial"
+        }
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "shopfloor_text"
+      ],
+      "placeholder_modalities": [],
+      "communication_rules": [],
+      "next_step_id": 13
+    },
+    {
+      "step_id": 13,
+      "step_code": "STEP-13",
+      "name": "Zuschnitt, Schruppen",
+      "phase": "C Fertigung",
+      "phase_code": "C",
+      "owner_dept": "G1",
+      "owner_dept_name": "Zerspanung / HSC-Fraesen",
+      "owner_role": "Zerspanungsmechaniker",
+      "site_side": "Halle",
+      "milestone": null,
+      "is_milestone_gate": false,
+      "time_window_rel": null,
+      "cumulative_cost_share": null,
+      "entry_artifacts": [
+        "arbeitsplan",
+        "laufkarte"
+      ],
+      "exit_artifacts": [
+        "fertigungsmeldung"
+      ],
+      "success_exit_event": "step_13_zuschnitt_schruppen_completed",
+      "fail_exit_modes": [
+        {
+          "error_class_id": "S-02",
+          "name": "Verspaetung zum Schichtbeginn",
+          "category": "person",
+          "impact_type": "schichtbeginn_spaeter",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.besetzung",
+          "default_action_class": "capacity_reroute"
+        },
+        {
+          "error_class_id": "S-05",
+          "name": "Ungeplanter Stillstand",
+          "category": "maschine",
+          "impact_type": "maschine_steht",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.stoerereignisse",
+          "default_action_class": "capacity_reroute"
+        },
+        {
+          "error_class_id": "S-08",
+          "name": "Engpass Rohstoff",
+          "category": "material",
+          "impact_type": "lieferung_spaeter",
+          "loopback_to_step_id": 11,
+          "visible_in": "welt.bestellungen",
+          "default_action_class": "capacity_reroute"
+        }
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "CNC-Ctrl-A_alarm",
+        "shopfloor_text",
+        "synthetic_speech_transcript"
+      ],
+      "placeholder_modalities": [
+        "acoustic_spindle_sound"
+      ],
+      "communication_rules": [],
+      "next_step_id": 14
+    },
+    {
+      "step_id": 14,
+      "step_code": "STEP-14",
+      "name": "Haerten / Waermebehandlung",
+      "phase": "C Fertigung",
+      "phase_code": "C",
+      "owner_dept": "A7",
+      "owner_dept_name": "Einkauf",
+      "owner_role": "Einkaeufer",
+      "site_side": "Buero",
+      "milestone": null,
+      "is_milestone_gate": false,
+      "time_window_rel": null,
+      "cumulative_cost_share": null,
+      "entry_artifacts": [
+        "fertigungsmeldung"
+      ],
+      "exit_artifacts": [
+        "waermebehandlungsnachweis"
+      ],
+      "success_exit_event": "step_14_haerten_waermebehandlung_completed",
+      "fail_exit_modes": [
+        {
+          "error_class_id": "S-09",
+          "name": "Lieferverzug Lieferant",
+          "category": "lieferung",
+          "impact_type": "lieferung_spaeter",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.bestellungen",
+          "default_action_class": "capacity_reroute"
+        }
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "shopfloor_text"
+      ],
+      "placeholder_modalities": [],
+      "communication_rules": [],
+      "next_step_id": 15
+    },
+    {
+      "step_id": 15,
+      "step_code": "STEP-15",
+      "name": "HSC-Hartbearbeitung",
+      "phase": "C Fertigung",
+      "phase_code": "C",
+      "owner_dept": "G1",
+      "owner_dept_name": "Zerspanung / HSC-Fraesen",
+      "owner_role": "Zerspanungsmechaniker",
+      "site_side": "Halle",
+      "milestone": "Zerspanung",
+      "is_milestone_gate": true,
+      "time_window_rel": [
+        0.32,
+        0.58
+      ],
+      "cumulative_cost_share": 0.61,
+      "entry_artifacts": [
+        "waermebehandlungsnachweis"
+      ],
+      "exit_artifacts": [
+        "einrichteblatt",
+        "nc_programm"
+      ],
+      "success_exit_event": "ocel:Zerspanung",
+      "fail_exit_modes": [
+        {
+          "error_class_id": "S-01",
+          "name": "Krankheit",
+          "category": "person",
+          "impact_type": "kapazitaet_faellt_aus",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.stoerereignisse",
+          "default_action_class": "capacity_reroute"
+        },
+        {
+          "error_class_id": "S-02",
+          "name": "Verspaetung zum Schichtbeginn",
+          "category": "person",
+          "impact_type": "schichtbeginn_spaeter",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.besetzung",
+          "default_action_class": "capacity_reroute"
+        },
+        {
+          "error_class_id": "S-03",
+          "name": "Austritt",
+          "category": "person",
+          "impact_type": "stelle_unbesetzt",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.ereignisse",
+          "default_action_class": "capacity_reroute"
+        },
+        {
+          "error_class_id": "S-04",
+          "name": "Urlaub ueber Plan",
+          "category": "person",
+          "impact_type": "kapazitaet_faellt_aus",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.besetzung",
+          "default_action_class": "capacity_reroute"
+        },
+        {
+          "error_class_id": "S-05",
+          "name": "Ungeplanter Stillstand",
+          "category": "maschine",
+          "impact_type": "maschine_steht",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.stoerereignisse",
+          "default_action_class": "capacity_reroute"
+        },
+        {
+          "error_class_id": "S-06",
+          "name": "Jahreswartung",
+          "category": "maschine",
+          "impact_type": "maschine_steht",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.stoerereignisse",
+          "default_action_class": "capacity_reroute"
+        },
+        {
+          "error_class_id": "S-07",
+          "name": "Totalausfall ohne Reparatur",
+          "category": "maschine",
+          "impact_type": "ausserplanmaessige_abschreibung",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.stoerereignisse",
+          "default_action_class": "capacity_reroute"
+        },
+        {
+          "error_class_id": "S-13",
+          "name": "Verzug aus dem Schwesterwerk Plant-Asia",
+          "category": "lieferung",
+          "impact_type": "lieferung_spaeter",
+          "loopback_to_step_id": 11,
+          "visible_in": "welt.stoerereignisse",
+          "default_action_class": "capacity_reroute"
+        },
+        {
+          "error_class_id": "S-14",
+          "name": "Ausschuss Einsatz oder Elektrode",
+          "category": "fertigung",
+          "impact_type": "neu_fertigen",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.stoerereignisse",
+          "default_action_class": "mechanical_rework_tuschieren"
+        },
+        {
+          "error_class_id": "S-24",
+          "name": "Mass ausserhalb Toleranz",
+          "category": "messung",
+          "impact_type": "nacharbeit",
+          "loopback_to_step_id": null,
+          "visible_in": null,
+          "default_action_class": "mechanical_rework_tuschieren"
+        },
+        {
+          "error_class_id": "S-25",
+          "name": "Kapazitaet Feinschlichten",
+          "category": "fertigung",
+          "impact_type": "projekt_spaeter",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.verzoegerungen",
+          "default_action_class": "capacity_reroute"
+        },
+        {
+          "error_class_id": "S-27",
+          "name": "Kapazitaetsabstimmung mit Schwesterwerk",
+          "category": "projekt",
+          "impact_type": "arbeit_teilweise_verlagert",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.stoerereignisse",
+          "default_action_class": "external_press_trial"
+        },
+        {
+          "error_class_id": "S-28",
+          "name": "Ausfall der Klimatisierung",
+          "category": "messung",
+          "impact_type": "messungen_des_tages_fragwuerdig",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.stoerereignisse",
+          "default_action_class": "parameter_retune"
+        }
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "cmm_micrometer",
+        "CNC-Ctrl-A_alarm",
+        "shopfloor_text",
+        "synthetic_speech_transcript"
+      ],
+      "placeholder_modalities": [
+        "acoustic_spindle_sound"
+      ],
+      "communication_rules": [],
+      "next_step_id": 16
+    },
+    {
+      "step_id": 16,
+      "step_code": "STEP-16",
+      "name": "Elektrodenfertigung",
+      "phase": "C Fertigung",
+      "phase_code": "C",
+      "owner_dept": "G2",
+      "owner_dept_name": "Elektrodenfertigung",
+      "owner_role": "Zerspanungsmechaniker",
+      "site_side": "Halle",
+      "milestone": null,
+      "is_milestone_gate": false,
+      "time_window_rel": null,
+      "cumulative_cost_share": null,
+      "entry_artifacts": [
+        "einrichteblatt",
+        "nc_programm"
+      ],
+      "exit_artifacts": [
+        "elektrodenliste"
+      ],
+      "success_exit_event": "step_16_elektrodenfertigung_completed",
+      "fail_exit_modes": [
+        {
+          "error_class_id": "S-05",
+          "name": "Ungeplanter Stillstand",
+          "category": "maschine",
+          "impact_type": "maschine_steht",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.stoerereignisse",
+          "default_action_class": "capacity_reroute"
+        },
+        {
+          "error_class_id": "S-14",
+          "name": "Ausschuss Einsatz oder Elektrode",
+          "category": "fertigung",
+          "impact_type": "neu_fertigen",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.stoerereignisse",
+          "default_action_class": "mechanical_rework_tuschieren"
+        },
+        {
+          "error_class_id": "S-27",
+          "name": "Kapazitaetsabstimmung mit Schwesterwerk",
+          "category": "projekt",
+          "impact_type": "arbeit_teilweise_verlagert",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.stoerereignisse",
+          "default_action_class": "external_press_trial"
+        }
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "CNC-Ctrl-A_alarm",
+        "shopfloor_text",
+        "synthetic_speech_transcript"
+      ],
+      "placeholder_modalities": [
+        "acoustic_spindle_sound"
+      ],
+      "communication_rules": [],
+      "next_step_id": 17
+    },
+    {
+      "step_id": 17,
+      "step_code": "STEP-17",
+      "name": "Senkerodieren",
+      "phase": "C Fertigung",
+      "phase_code": "C",
+      "owner_dept": "G3",
+      "owner_dept_name": "Erodieren (Senk + Draht)",
+      "owner_role": "Werkzeugmechaniker",
+      "site_side": "Halle",
+      "milestone": "Erodieren",
+      "is_milestone_gate": true,
+      "time_window_rel": [
+        0.48,
+        0.72
+      ],
+      "cumulative_cost_share": 0.75,
+      "entry_artifacts": [
+        "elektrodenliste"
+      ],
+      "exit_artifacts": [
+        "erodierprotokoll"
+      ],
+      "success_exit_event": "ocel:Erodieren",
+      "fail_exit_modes": [
+        {
+          "error_class_id": "S-01",
+          "name": "Krankheit",
+          "category": "person",
+          "impact_type": "kapazitaet_faellt_aus",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.stoerereignisse",
+          "default_action_class": "capacity_reroute"
+        },
+        {
+          "error_class_id": "S-02",
+          "name": "Verspaetung zum Schichtbeginn",
+          "category": "person",
+          "impact_type": "schichtbeginn_spaeter",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.besetzung",
+          "default_action_class": "capacity_reroute"
+        },
+        {
+          "error_class_id": "S-04",
+          "name": "Urlaub ueber Plan",
+          "category": "person",
+          "impact_type": "kapazitaet_faellt_aus",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.besetzung",
+          "default_action_class": "capacity_reroute"
+        },
+        {
+          "error_class_id": "S-05",
+          "name": "Ungeplanter Stillstand",
+          "category": "maschine",
+          "impact_type": "maschine_steht",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.stoerereignisse",
+          "default_action_class": "capacity_reroute"
+        },
+        {
+          "error_class_id": "S-06",
+          "name": "Jahreswartung",
+          "category": "maschine",
+          "impact_type": "maschine_steht",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.stoerereignisse",
+          "default_action_class": "capacity_reroute"
+        },
+        {
+          "error_class_id": "S-07",
+          "name": "Totalausfall ohne Reparatur",
+          "category": "maschine",
+          "impact_type": "ausserplanmaessige_abschreibung",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.stoerereignisse",
+          "default_action_class": "capacity_reroute"
+        },
+        {
+          "error_class_id": "S-14",
+          "name": "Ausschuss Einsatz oder Elektrode",
+          "category": "fertigung",
+          "impact_type": "neu_fertigen",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.stoerereignisse",
+          "default_action_class": "mechanical_rework_tuschieren"
+        },
+        {
+          "error_class_id": "S-24",
+          "name": "Mass ausserhalb Toleranz",
+          "category": "messung",
+          "impact_type": "nacharbeit",
+          "loopback_to_step_id": null,
+          "visible_in": null,
+          "default_action_class": "mechanical_rework_tuschieren"
+        }
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "cmm_micrometer",
+        "CNC-Ctrl-A_alarm",
+        "shopfloor_text",
+        "synthetic_speech_transcript"
+      ],
+      "placeholder_modalities": [
+        "acoustic_spindle_sound"
+      ],
+      "communication_rules": [],
+      "next_step_id": 18
+    },
+    {
+      "step_id": 18,
+      "step_code": "STEP-18",
+      "name": "Drahterodieren",
+      "phase": "C Fertigung",
+      "phase_code": "C",
+      "owner_dept": "G3",
+      "owner_dept_name": "Erodieren (Senk + Draht)",
+      "owner_role": "Werkzeugmechaniker",
+      "site_side": "Halle",
+      "milestone": null,
+      "is_milestone_gate": false,
+      "time_window_rel": null,
+      "cumulative_cost_share": null,
+      "entry_artifacts": [
+        "erodierprotokoll"
+      ],
+      "exit_artifacts": [
+        "erodierprotokoll"
+      ],
+      "success_exit_event": "step_18_drahterodieren_completed",
+      "fail_exit_modes": [
+        {
+          "error_class_id": "S-05",
+          "name": "Ungeplanter Stillstand",
+          "category": "maschine",
+          "impact_type": "maschine_steht",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.stoerereignisse",
+          "default_action_class": "capacity_reroute"
+        }
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "CNC-Ctrl-A_alarm",
+        "shopfloor_text",
+        "synthetic_speech_transcript"
+      ],
+      "placeholder_modalities": [
+        "acoustic_spindle_sound"
+      ],
+      "communication_rules": [
+        {
+          "verteiler_id": "V-09",
+          "trigger": "Aenderungsantrag des Kunden",
+          "from": "Kunde",
+          "to": "A6",
+          "cc": "A4|A2",
+          "cc_mandatory": true,
+          "secondary_record": "Aenderungsmitteilung im PDM",
+          "concentration_risk": false
+        },
+        {
+          "verteiler_id": "V-10",
+          "trigger": "Nachtragsangebot zum Aenderungsantrag",
+          "from": "A6",
+          "to": "Kunde",
+          "cc": "A4|A9",
+          "cc_mandatory": true,
+          "secondary_record": "keiner",
+          "concentration_risk": true
+        }
+      ],
+      "next_step_id": 19
+    },
+    {
+      "step_id": 19,
+      "step_code": "STEP-19",
+      "name": "Schleifen",
+      "phase": "C Fertigung",
+      "phase_code": "C",
+      "owner_dept": "G1",
+      "owner_dept_name": "Zerspanung / HSC-Fraesen",
+      "owner_role": "Zerspanungsmechaniker",
+      "site_side": "Halle",
+      "milestone": null,
+      "is_milestone_gate": false,
+      "time_window_rel": null,
+      "cumulative_cost_share": null,
+      "entry_artifacts": [
+        "erodierprotokoll"
+      ],
+      "exit_artifacts": [
+        "schleifprotokoll"
+      ],
+      "success_exit_event": "step_19_schleifen_completed",
+      "fail_exit_modes": [
+        {
+          "error_class_id": "S-05",
+          "name": "Ungeplanter Stillstand",
+          "category": "maschine",
+          "impact_type": "maschine_steht",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.stoerereignisse",
+          "default_action_class": "capacity_reroute"
+        },
+        {
+          "error_class_id": "S-14",
+          "name": "Ausschuss Einsatz oder Elektrode",
+          "category": "fertigung",
+          "impact_type": "neu_fertigen",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.stoerereignisse",
+          "default_action_class": "mechanical_rework_tuschieren"
+        },
+        {
+          "error_class_id": "S-24",
+          "name": "Mass ausserhalb Toleranz",
+          "category": "messung",
+          "impact_type": "nacharbeit",
+          "loopback_to_step_id": null,
+          "visible_in": null,
+          "default_action_class": "mechanical_rework_tuschieren"
+        },
+        {
+          "error_class_id": "S-25",
+          "name": "Kapazitaet Feinschlichten",
+          "category": "fertigung",
+          "impact_type": "projekt_spaeter",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.verzoegerungen",
+          "default_action_class": "capacity_reroute"
+        },
+        {
+          "error_class_id": "S-28",
+          "name": "Ausfall der Klimatisierung",
+          "category": "messung",
+          "impact_type": "messungen_des_tages_fragwuerdig",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.stoerereignisse",
+          "default_action_class": "parameter_retune"
+        }
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "cmm_micrometer",
+        "CNC-Ctrl-A_alarm",
+        "shopfloor_text",
+        "synthetic_speech_transcript"
+      ],
+      "placeholder_modalities": [
+        "acoustic_spindle_sound"
+      ],
+      "communication_rules": [],
+      "next_step_id": 20
+    },
+    {
+      "step_id": 20,
+      "step_code": "STEP-20",
+      "name": "Messen nach kritischem Schritt",
+      "phase": "C Fertigung",
+      "phase_code": "C",
+      "owner_dept": "G7",
+      "owner_dept_name": "Messraum",
+      "owner_role": "Qualitaetspruefer",
+      "site_side": "Halle",
+      "milestone": null,
+      "is_milestone_gate": false,
+      "time_window_rel": null,
+      "cumulative_cost_share": null,
+      "entry_artifacts": [
+        "schleifprotokoll"
+      ],
+      "exit_artifacts": [
+        "messprotokoll"
+      ],
+      "success_exit_event": "step_20_messen_nach_kritischem_schritt_completed",
+      "fail_exit_modes": [
+        {
+          "error_class_id": "S-24",
+          "name": "Mass ausserhalb Toleranz",
+          "category": "messung",
+          "impact_type": "nacharbeit",
+          "loopback_to_step_id": null,
+          "visible_in": null,
+          "default_action_class": "mechanical_rework_tuschieren"
+        },
+        {
+          "error_class_id": "S-28",
+          "name": "Ausfall der Klimatisierung",
+          "category": "messung",
+          "impact_type": "messungen_des_tages_fragwuerdig",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.stoerereignisse",
+          "default_action_class": "parameter_retune"
+        }
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "cmm_micrometer",
+        "shopfloor_text",
+        "synthetic_speech_transcript"
+      ],
+      "placeholder_modalities": [
+        "inline_vision_camera"
+      ],
+      "communication_rules": [],
+      "next_step_id": 21
+    },
+    {
+      "step_id": 21,
+      "step_code": "STEP-21",
+      "name": "Polieren, Erodierstruktur",
+      "phase": "C Fertigung",
+      "phase_code": "C",
+      "owner_dept": "G5",
+      "owner_dept_name": "Polieren / Oberflaeche",
+      "owner_role": "Werkzeugmechaniker",
+      "site_side": "Halle",
+      "milestone": null,
+      "is_milestone_gate": false,
+      "time_window_rel": null,
+      "cumulative_cost_share": null,
+      "entry_artifacts": [
+        "messprotokoll"
+      ],
+      "exit_artifacts": [
+        "oberflaechenfreigabe"
+      ],
+      "success_exit_event": "step_21_polieren_erodierstruktur_completed",
+      "fail_exit_modes": [],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "shopfloor_text",
+        "synthetic_speech_transcript"
+      ],
+      "placeholder_modalities": [
+        "inline_vision_camera"
+      ],
+      "communication_rules": [],
+      "next_step_id": 22
+    },
+    {
+      "step_id": 22,
+      "step_code": "STEP-22",
+      "name": "Montage und Tuschieren",
+      "phase": "C Fertigung",
+      "phase_code": "C",
+      "owner_dept": "G4",
+      "owner_dept_name": "Montage / Tuschieren",
+      "owner_role": "Werkzeugmechaniker Formentechnik",
+      "site_side": "Halle",
+      "milestone": "Montage/Tuschieren",
+      "is_milestone_gate": true,
+      "time_window_rel": [
+        0.68,
+        0.86
+      ],
+      "cumulative_cost_share": 0.9,
+      "entry_artifacts": [
+        "oberflaechenfreigabe"
+      ],
+      "exit_artifacts": [
+        "montageprotokoll",
+        "passungsbefund"
+      ],
+      "success_exit_event": "ocel:Montage/Tuschieren",
+      "fail_exit_modes": [
+        {
+          "error_class_id": "S-01",
+          "name": "Krankheit",
+          "category": "person",
+          "impact_type": "kapazitaet_faellt_aus",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.stoerereignisse",
+          "default_action_class": "capacity_reroute"
+        },
+        {
+          "error_class_id": "S-02",
+          "name": "Verspaetung zum Schichtbeginn",
+          "category": "person",
+          "impact_type": "schichtbeginn_spaeter",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.besetzung",
+          "default_action_class": "capacity_reroute"
+        },
+        {
+          "error_class_id": "S-03",
+          "name": "Austritt",
+          "category": "person",
+          "impact_type": "stelle_unbesetzt",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.ereignisse",
+          "default_action_class": "capacity_reroute"
+        },
+        {
+          "error_class_id": "S-04",
+          "name": "Urlaub ueber Plan",
+          "category": "person",
+          "impact_type": "kapazitaet_faellt_aus",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.besetzung",
+          "default_action_class": "capacity_reroute"
+        },
+        {
+          "error_class_id": "S-07",
+          "name": "Totalausfall ohne Reparatur",
+          "category": "maschine",
+          "impact_type": "ausserplanmaessige_abschreibung",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.stoerereignisse",
+          "default_action_class": "capacity_reroute"
+        },
+        {
+          "error_class_id": "S-16",
+          "name": "Fehlerhaftes Modelldesign",
+          "category": "fertigung",
+          "impact_type": "projekt_spaeter",
+          "loopback_to_step_id": 8,
+          "visible_in": "welt.verzoegerungen",
+          "default_action_class": "cad_revision_internal"
+        },
+        {
+          "error_class_id": "S-21",
+          "name": "CC vergessen",
+          "category": "kommunikation",
+          "impact_type": "information_bleibt_bei_einer_person",
+          "loopback_to_step_id": null,
+          "visible_in": "modell.verteiler",
+          "default_action_class": "parameter_retune"
+        },
+        {
+          "error_class_id": "S-22",
+          "name": "Nachricht an falschen Empfaenger",
+          "category": "kommunikation",
+          "impact_type": "verzoegerung_bis_bemerkt",
+          "loopback_to_step_id": null,
+          "visible_in": null,
+          "default_action_class": "parameter_retune"
+        },
+        {
+          "error_class_id": "S-24",
+          "name": "Mass ausserhalb Toleranz",
+          "category": "messung",
+          "impact_type": "nacharbeit",
+          "loopback_to_step_id": null,
+          "visible_in": null,
+          "default_action_class": "mechanical_rework_tuschieren"
+        },
+        {
+          "error_class_id": "S-28",
+          "name": "Ausfall der Klimatisierung",
+          "category": "messung",
+          "impact_type": "messungen_des_tages_fragwuerdig",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.stoerereignisse",
+          "default_action_class": "parameter_retune"
+        }
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "cmm_micrometer",
+        "shopfloor_text",
+        "synthetic_speech_transcript"
+      ],
+      "placeholder_modalities": [
+        "inline_vision_camera"
+      ],
+      "communication_rules": [],
+      "next_step_id": 23
+    },
+    {
+      "step_id": 23,
+      "step_code": "STEP-23",
+      "name": "Funktionspruefung",
+      "phase": "C Fertigung",
+      "phase_code": "C",
+      "owner_dept": "G4",
+      "owner_dept_name": "Montage / Tuschieren",
+      "owner_role": "Werkzeugmechaniker Formentechnik",
+      "site_side": "Halle",
+      "milestone": null,
+      "is_milestone_gate": false,
+      "time_window_rel": null,
+      "cumulative_cost_share": null,
+      "entry_artifacts": [
+        "montageprotokoll",
+        "passungsbefund"
+      ],
+      "exit_artifacts": [
+        "pruefprotokoll"
+      ],
+      "success_exit_event": "step_23_funktionspruefung_completed",
+      "fail_exit_modes": [
+        {
+          "error_class_id": "S-16",
+          "name": "Fehlerhaftes Modelldesign",
+          "category": "fertigung",
+          "impact_type": "projekt_spaeter",
+          "loopback_to_step_id": 8,
+          "visible_in": "welt.verzoegerungen",
+          "default_action_class": "cad_revision_internal"
+        }
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "shopfloor_text",
+        "synthetic_speech_transcript"
+      ],
+      "placeholder_modalities": [],
+      "communication_rules": [],
+      "next_step_id": 24
+    },
+    {
+      "step_id": 24,
+      "step_code": "STEP-24",
+      "name": "Werkzeug auf die Spritzgiessmaschine",
+      "phase": "D Bemusterung",
+      "phase_code": "D",
+      "owner_dept": "G6",
+      "owner_dept_name": "Technikum / Einfahren",
+      "owner_role": "Verfahrensmechaniker Kunststoff",
+      "site_side": "Halle",
+      "milestone": null,
+      "is_milestone_gate": false,
+      "time_window_rel": null,
+      "cumulative_cost_share": null,
+      "entry_artifacts": [
+        "pruefprotokoll"
+      ],
+      "exit_artifacts": [
+        "ruestprotokoll"
+      ],
+      "success_exit_event": "step_24_werkzeug_auf_die_spritzgiessmaschine_completed",
+      "fail_exit_modes": [
+        {
+          "error_class_id": "S-27",
+          "name": "Kapazitaetsabstimmung mit Schwesterwerk",
+          "category": "projekt",
+          "impact_type": "arbeit_teilweise_verlagert",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.stoerereignisse",
+          "default_action_class": "external_press_trial"
+        }
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "euromap63_plc",
+        "shopfloor_text",
+        "synthetic_speech_transcript"
+      ],
+      "placeholder_modalities": [],
+      "communication_rules": [],
+      "next_step_id": 25
+    },
+    {
+      "step_id": 25,
+      "step_code": "STEP-25",
+      "name": "Einfahren",
+      "phase": "D Bemusterung",
+      "phase_code": "D",
+      "owner_dept": "G6",
+      "owner_dept_name": "Technikum / Einfahren",
+      "owner_role": "Verfahrensmechaniker Kunststoff",
+      "site_side": "Halle",
+      "milestone": "Bemusterung/Einfahren",
+      "is_milestone_gate": true,
+      "time_window_rel": [
+        0.86,
+        0.95
+      ],
+      "cumulative_cost_share": 0.97,
+      "entry_artifacts": [
+        "ruestprotokoll"
+      ],
+      "exit_artifacts": [
+        "einfahrprotokoll",
+        "maschineneinstellblatt"
+      ],
+      "success_exit_event": "ocel:Bemusterung/Einfahren",
+      "fail_exit_modes": [
+        {
+          "error_class_id": "S-01",
+          "name": "Krankheit",
+          "category": "person",
+          "impact_type": "kapazitaet_faellt_aus",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.stoerereignisse",
+          "default_action_class": "capacity_reroute"
+        },
+        {
+          "error_class_id": "S-02",
+          "name": "Verspaetung zum Schichtbeginn",
+          "category": "person",
+          "impact_type": "schichtbeginn_spaeter",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.besetzung",
+          "default_action_class": "capacity_reroute"
+        },
+        {
+          "error_class_id": "S-05",
+          "name": "Ungeplanter Stillstand",
+          "category": "maschine",
+          "impact_type": "maschine_steht",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.stoerereignisse",
+          "default_action_class": "capacity_reroute"
+        },
+        {
+          "error_class_id": "S-06",
+          "name": "Jahreswartung",
+          "category": "maschine",
+          "impact_type": "maschine_steht",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.stoerereignisse",
+          "default_action_class": "capacity_reroute"
+        },
+        {
+          "error_class_id": "S-07",
+          "name": "Totalausfall ohne Reparatur",
+          "category": "maschine",
+          "impact_type": "ausserplanmaessige_abschreibung",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.stoerereignisse",
+          "default_action_class": "capacity_reroute"
+        },
+        {
+          "error_class_id": "S-15",
+          "name": "Nacharbeit nach Bemusterung",
+          "category": "fertigung",
+          "impact_type": "projekt_spaeter",
+          "loopback_to_step_id": 22,
+          "visible_in": "welt.verzoegerungen",
+          "default_action_class": "mechanical_rework_tuschieren"
+        },
+        {
+          "error_class_id": "S-24",
+          "name": "Mass ausserhalb Toleranz",
+          "category": "messung",
+          "impact_type": "nacharbeit",
+          "loopback_to_step_id": null,
+          "visible_in": null,
+          "default_action_class": "mechanical_rework_tuschieren"
+        }
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "euromap63_plc",
+        "cmm_micrometer",
+        "shopfloor_text",
+        "synthetic_speech_transcript"
+      ],
+      "placeholder_modalities": [
+        "inline_vision_camera"
+      ],
+      "communication_rules": [],
+      "next_step_id": 26
+    },
+    {
+      "step_id": 26,
+      "step_code": "STEP-26",
+      "name": "Musterteile, Erstmuster",
+      "phase": "D Bemusterung",
+      "phase_code": "D",
+      "owner_dept": "G6",
+      "owner_dept_name": "Technikum / Einfahren",
+      "owner_role": "Verfahrensmechaniker Kunststoff",
+      "site_side": "Halle",
+      "milestone": null,
+      "is_milestone_gate": false,
+      "time_window_rel": null,
+      "cumulative_cost_share": null,
+      "entry_artifacts": [
+        "einfahrprotokoll",
+        "maschineneinstellblatt"
+      ],
+      "exit_artifacts": [
+        "musterteilkennzeichnung"
+      ],
+      "success_exit_event": "step_26_musterteile_erstmuster_completed",
+      "fail_exit_modes": [
+        {
+          "error_class_id": "S-15",
+          "name": "Nacharbeit nach Bemusterung",
+          "category": "fertigung",
+          "impact_type": "projekt_spaeter",
+          "loopback_to_step_id": 22,
+          "visible_in": "welt.verzoegerungen",
+          "default_action_class": "mechanical_rework_tuschieren"
+        }
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "euromap63_plc",
+        "cmm_micrometer",
+        "shopfloor_text",
+        "synthetic_speech_transcript"
+      ],
+      "placeholder_modalities": [
+        "inline_vision_camera"
+      ],
+      "communication_rules": [],
+      "next_step_id": 27
+    },
+    {
+      "step_id": 27,
+      "step_code": "STEP-27",
+      "name": "Massprotokoll der Musterteile",
+      "phase": "D Bemusterung",
+      "phase_code": "D",
+      "owner_dept": "G7",
+      "owner_dept_name": "Messraum",
+      "owner_role": "Qualitaetspruefer",
+      "site_side": "Halle",
+      "milestone": null,
+      "is_milestone_gate": false,
+      "time_window_rel": null,
+      "cumulative_cost_share": null,
+      "entry_artifacts": [
+        "musterteilkennzeichnung"
+      ],
+      "exit_artifacts": [
+        "empb_ppap",
+        "messbericht"
+      ],
+      "success_exit_event": "step_27_massprotokoll_der_musterteile_completed",
+      "fail_exit_modes": [
+        {
+          "error_class_id": "S-15",
+          "name": "Nacharbeit nach Bemusterung",
+          "category": "fertigung",
+          "impact_type": "projekt_spaeter",
+          "loopback_to_step_id": 22,
+          "visible_in": "welt.verzoegerungen",
+          "default_action_class": "mechanical_rework_tuschieren"
+        },
+        {
+          "error_class_id": "S-24",
+          "name": "Mass ausserhalb Toleranz",
+          "category": "messung",
+          "impact_type": "nacharbeit",
+          "loopback_to_step_id": null,
+          "visible_in": null,
+          "default_action_class": "mechanical_rework_tuschieren"
+        },
+        {
+          "error_class_id": "S-28",
+          "name": "Ausfall der Klimatisierung",
+          "category": "messung",
+          "impact_type": "messungen_des_tages_fragwuerdig",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.stoerereignisse",
+          "default_action_class": "parameter_retune"
+        }
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "cmm_micrometer",
+        "shopfloor_text",
+        "synthetic_speech_transcript"
+      ],
+      "placeholder_modalities": [
+        "inline_vision_camera"
+      ],
+      "communication_rules": [],
+      "next_step_id": 28
+    },
+    {
+      "step_id": 28,
+      "step_code": "STEP-28",
+      "name": "Optimierungsschleifen",
+      "phase": "D Bemusterung",
+      "phase_code": "D",
+      "owner_dept": "G4",
+      "owner_dept_name": "Montage / Tuschieren",
+      "owner_role": "Werkzeugmechaniker Formentechnik",
+      "site_side": "Halle",
+      "milestone": null,
+      "is_milestone_gate": false,
+      "time_window_rel": null,
+      "cumulative_cost_share": null,
+      "entry_artifacts": [
+        "empb_ppap",
+        "messbericht"
+      ],
+      "exit_artifacts": [
+        "nacharbeitsmeldung"
+      ],
+      "success_exit_event": "step_28_optimierungsschleifen_completed",
+      "fail_exit_modes": [
+        {
+          "error_class_id": "S-15",
+          "name": "Nacharbeit nach Bemusterung",
+          "category": "fertigung",
+          "impact_type": "projekt_spaeter",
+          "loopback_to_step_id": 22,
+          "visible_in": "welt.verzoegerungen",
+          "default_action_class": "mechanical_rework_tuschieren"
+        }
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "euromap63_plc",
+        "shopfloor_text",
+        "synthetic_speech_transcript"
+      ],
+      "placeholder_modalities": [],
+      "communication_rules": [
+        {
+          "verteiler_id": "V-11",
+          "trigger": "Nacharbeit aus der Halle gemeldet",
+          "from": "G4",
+          "to": "A4",
+          "cc": "A8",
+          "cc_mandatory": false,
+          "secondary_record": "Nacharbeitsmeldung im MES",
+          "concentration_risk": false
+        }
+      ],
+      "next_step_id": 29
+    },
+    {
+      "step_id": 29,
+      "step_code": "STEP-29",
+      "name": "FAT - Abnahme unter Serienbedingungen",
+      "phase": "D Bemusterung",
+      "phase_code": "D",
+      "owner_dept": "G6",
+      "owner_dept_name": "Technikum / Einfahren",
+      "owner_role": "Verfahrensmechaniker Kunststoff",
+      "site_side": "Halle",
+      "milestone": "FAT/Abnahme",
+      "is_milestone_gate": true,
+      "time_window_rel": [
+        0.95,
+        1.0
+      ],
+      "cumulative_cost_share": 1.0,
+      "entry_artifacts": [
+        "nacharbeitsmeldung"
+      ],
+      "exit_artifacts": [
+        "fat_protokoll"
+      ],
+      "success_exit_event": "ocel:FAT/Abnahme",
+      "fail_exit_modes": [],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "euromap63_plc",
+        "shopfloor_text",
+        "synthetic_speech_transcript"
+      ],
+      "placeholder_modalities": [
+        "inline_vision_camera"
+      ],
+      "communication_rules": [],
+      "next_step_id": 30
+    },
+    {
+      "step_id": 30,
+      "step_code": "STEP-30",
+      "name": "Abnahme, Restpunkteliste",
+      "phase": "D Bemusterung",
+      "phase_code": "D",
+      "owner_dept": "A4",
+      "owner_dept_name": "Projektmanagement",
+      "owner_role": "Projektleiter",
+      "site_side": "Buero",
+      "milestone": null,
+      "is_milestone_gate": false,
+      "time_window_rel": null,
+      "cumulative_cost_share": null,
+      "entry_artifacts": [
+        "fat_protokoll"
+      ],
+      "exit_artifacts": [
+        "abnahmeprotokoll"
+      ],
+      "success_exit_event": "step_30_abnahme_restpunkteliste_completed",
+      "fail_exit_modes": [
+        {
+          "error_class_id": "S-18",
+          "name": "Zahlungsverzug Kunde",
+          "category": "zahlung",
+          "impact_type": "geld_spaeter",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.zahlungen",
+          "default_action_class": "capacity_reroute"
+        },
+        {
+          "error_class_id": "S-21",
+          "name": "CC vergessen",
+          "category": "kommunikation",
+          "impact_type": "information_bleibt_bei_einer_person",
+          "loopback_to_step_id": null,
+          "visible_in": "modell.verteiler",
+          "default_action_class": "parameter_retune"
+        },
+        {
+          "error_class_id": "S-22",
+          "name": "Nachricht an falschen Empfaenger",
+          "category": "kommunikation",
+          "impact_type": "verzoegerung_bis_bemerkt",
+          "loopback_to_step_id": null,
+          "visible_in": null,
+          "default_action_class": "parameter_retune"
+        },
+        {
+          "error_class_id": "S-23",
+          "name": "Protokoll nennt eine Zahl aus dem Gedaechtnis",
+          "category": "kommunikation",
+          "impact_type": "zahl_weicht_ab",
+          "loopback_to_step_id": null,
+          "visible_in": "mess.abschluss",
+          "default_action_class": "parameter_retune"
+        }
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "shopfloor_text",
+        "synthetic_speech_transcript"
+      ],
+      "placeholder_modalities": [],
+      "communication_rules": [],
+      "next_step_id": 31
+    },
+    {
+      "step_id": 31,
+      "step_code": "STEP-31",
+      "name": "Zerlegen, Konservieren, Verpacken",
+      "phase": "E Versand",
+      "phase_code": "E",
+      "owner_dept": "G9",
+      "owner_dept_name": "Logistik / Versand",
+      "owner_role": "Fachkraft Lagerlogistik",
+      "site_side": "Halle",
+      "milestone": "Versand",
+      "is_milestone_gate": true,
+      "time_window_rel": [
+        1.0,
+        1.03
+      ],
+      "cumulative_cost_share": 1.0,
+      "entry_artifacts": [
+        "abnahmeprotokoll"
+      ],
+      "exit_artifacts": [
+        "packliste"
+      ],
+      "success_exit_event": "ocel:Versand",
+      "fail_exit_modes": [
+        {
+          "error_class_id": "S-18",
+          "name": "Zahlungsverzug Kunde",
+          "category": "zahlung",
+          "impact_type": "geld_spaeter",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.zahlungen",
+          "default_action_class": "capacity_reroute"
+        }
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "shopfloor_text",
+        "synthetic_speech_transcript"
+      ],
+      "placeholder_modalities": [],
+      "communication_rules": [
+        {
+          "verteiler_id": "V-12",
+          "trigger": "FAT-Termin wird verschoben",
+          "from": "A4",
+          "to": "Kunde",
+          "cc": "A6|A9",
+          "cc_mandatory": true,
+          "secondary_record": "keiner",
+          "concentration_risk": true
+        }
+      ],
+      "next_step_id": 32
+    },
+    {
+      "step_id": 32,
+      "step_code": "STEP-32",
+      "name": "Export",
+      "phase": "E Versand",
+      "phase_code": "E",
+      "owner_dept": "G9",
+      "owner_dept_name": "Logistik / Versand",
+      "owner_role": "Fachkraft Lagerlogistik",
+      "site_side": "Halle",
+      "milestone": null,
+      "is_milestone_gate": false,
+      "time_window_rel": null,
+      "cumulative_cost_share": null,
+      "entry_artifacts": [
+        "packliste"
+      ],
+      "exit_artifacts": [
+        "ausfuhranmeldung",
+        "cmr",
+        "ursprungszeugnis"
+      ],
+      "success_exit_event": "step_32_export_completed",
+      "fail_exit_modes": [
+        {
+          "error_class_id": "S-12",
+          "name": "Zollverzug Drittland",
+          "category": "lieferung",
+          "impact_type": "lieferung_spaeter",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.stoerereignisse",
+          "default_action_class": "capacity_reroute"
+        }
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "shopfloor_text",
+        "synthetic_speech_transcript"
+      ],
+      "placeholder_modalities": [],
+      "communication_rules": [],
+      "next_step_id": 33
+    },
+    {
+      "step_id": 33,
+      "step_code": "STEP-33",
+      "name": "SAT beim Kunden",
+      "phase": "E Versand",
+      "phase_code": "E",
+      "owner_dept": "G6",
+      "owner_dept_name": "Technikum / Einfahren",
+      "owner_role": "Verfahrensmechaniker Kunststoff",
+      "site_side": "Halle",
+      "milestone": null,
+      "is_milestone_gate": false,
+      "time_window_rel": null,
+      "cumulative_cost_share": null,
+      "entry_artifacts": [
+        "ausfuhranmeldung",
+        "cmr",
+        "ursprungszeugnis"
+      ],
+      "exit_artifacts": [
+        "monteurbericht",
+        "sat_protokoll"
+      ],
+      "success_exit_event": "step_33_sat_beim_kunden_completed",
+      "fail_exit_modes": [
+        {
+          "error_class_id": "S-19",
+          "name": "Erstattung nach Reklamation",
+          "category": "zahlung",
+          "impact_type": "geld_zurueck",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.zahlungen",
+          "default_action_class": "customer_change_order"
+        }
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "euromap63_plc",
+        "shopfloor_text",
+        "synthetic_speech_transcript"
+      ],
+      "placeholder_modalities": [],
+      "communication_rules": [
+        {
+          "verteiler_id": "V-13",
+          "trigger": "Abnahme erfolgt, Rechnung ausloesen",
+          "from": "A4",
+          "to": "A9",
+          "cc": "A6",
+          "cc_mandatory": true,
+          "secondary_record": "Abnahmeprotokoll",
+          "concentration_risk": false
+        }
+      ],
+      "next_step_id": 34
+    },
+    {
+      "step_id": 34,
+      "step_code": "STEP-34",
+      "name": "Gewaehrleistung, Ersatzteile, Umbau",
+      "phase": "E Versand",
+      "phase_code": "E",
+      "owner_dept": "A8",
+      "owner_dept_name": "Qualitaetsmanagement",
+      "owner_role": "QM-Beauftragter",
+      "site_side": "Buero",
+      "milestone": null,
+      "is_milestone_gate": false,
+      "time_window_rel": null,
+      "cumulative_cost_share": null,
+      "entry_artifacts": [
+        "monteurbericht",
+        "sat_protokoll"
+      ],
+      "exit_artifacts": [
+        "8d_report",
+        "umbauauftrag"
+      ],
+      "success_exit_event": "step_34_gewaehrleistung_ersatzteile_umbau_completed",
+      "fail_exit_modes": [
+        {
+          "error_class_id": "S-19",
+          "name": "Erstattung nach Reklamation",
+          "category": "zahlung",
+          "impact_type": "geld_zurueck",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.zahlungen",
+          "default_action_class": "customer_change_order"
+        }
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "shopfloor_text",
+        "synthetic_speech_transcript"
+      ],
+      "placeholder_modalities": [],
+      "communication_rules": [],
+      "next_step_id": 35
+    },
+    {
+      "step_id": 35,
+      "step_code": "STEP-35",
+      "name": "Nachkalkulation",
+      "phase": "E Versand",
+      "phase_code": "E",
+      "owner_dept": "A9",
+      "owner_dept_name": "Finanzen / Controlling",
+      "owner_role": "Controller",
+      "site_side": "Buero",
+      "milestone": null,
+      "is_milestone_gate": false,
+      "time_window_rel": null,
+      "cumulative_cost_share": null,
+      "entry_artifacts": [
+        "8d_report",
+        "umbauauftrag"
+      ],
+      "exit_artifacts": [
+        "lessons_learned",
+        "projektabschluss"
+      ],
+      "success_exit_event": "step_35_nachkalkulation_completed",
+      "fail_exit_modes": [
+        {
+          "error_class_id": "S-18",
+          "name": "Zahlungsverzug Kunde",
+          "category": "zahlung",
+          "impact_type": "geld_spaeter",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.zahlungen",
+          "default_action_class": "capacity_reroute"
+        },
+        {
+          "error_class_id": "S-19",
+          "name": "Erstattung nach Reklamation",
+          "category": "zahlung",
+          "impact_type": "geld_zurueck",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.zahlungen",
+          "default_action_class": "customer_change_order"
+        },
+        {
+          "error_class_id": "S-20",
+          "name": "Skontoabzug",
+          "category": "zahlung",
+          "impact_type": "geld_frueher",
+          "loopback_to_step_id": null,
+          "visible_in": "welt.zahlungen",
+          "default_action_class": "parameter_retune"
+        },
+        {
+          "error_class_id": "S-23",
+          "name": "Protokoll nennt eine Zahl aus dem Gedaechtnis",
+          "category": "kommunikation",
+          "impact_type": "zahl_weicht_ab",
+          "loopback_to_step_id": null,
+          "visible_in": "mess.abschluss",
+          "default_action_class": "parameter_retune"
+        }
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "shopfloor_text"
+      ],
+      "placeholder_modalities": [],
+      "communication_rules": [
+        {
+          "verteiler_id": "V-14",
+          "trigger": "Schlussrechnung an den Kunden",
+          "from": "A9",
+          "to": "Kunde",
+          "cc": "A6|A4",
+          "cc_mandatory": true,
+          "secondary_record": "Rechnung im ERP",
+          "concentration_risk": false
+        },
+        {
+          "verteiler_id": "V-15",
+          "trigger": "Zahlungserinnerung und Mahnstufen",
+          "from": "A9",
+          "to": "Kunde",
+          "cc": "A6",
+          "cc_mandatory": true,
+          "secondary_record": "Mahnung im ERP",
+          "concentration_risk": false
+        },
+        {
+          "verteiler_id": "V-16",
+          "trigger": "Kunde kuendigt Zahlungsverzug an",
+          "from": "Kunde",
+          "to": "A9",
+          "cc": "A6|A1",
+          "cc_mandatory": false,
+          "secondary_record": "keiner",
+          "concentration_risk": true
+        },
+        {
+          "verteiler_id": "V-17",
+          "trigger": "Reklamation nach Auslieferung",
+          "from": "Kunde",
+          "to": "A8",
+          "cc": "A4|A6",
+          "cc_mandatory": true,
+          "secondary_record": "8D-Report",
+          "concentration_risk": false
+        }
+      ],
+      "next_step_id": null
+    }
+  ],
+  "error_classes": [
+    {
+      "error_class_id": "S-01",
+      "category": "person",
+      "name": "Krankheit",
+      "target_table": "welt.mitarbeiter_stamm",
+      "base_rate": 0.054,
+      "rate_basis": "je_person_tag",
+      "impact_type": "kapazitaet_faellt_aus",
+      "median_impact_value": 1,
+      "impact_unit": "tage",
+      "loopback_from_milestone": null,
+      "loopback_to_milestone": null,
+      "loopback_from_step_id": null,
+      "loopback_to_step_id": null,
+      "detail": "Krankmeldung, die Kapazitaet faellt kurzfristig aus",
+      "visible_in": "welt.stoerereignisse",
+      "default_step_id": 12,
+      "applicable_step_ids": [
+        12,
+        15,
+        17,
+        22,
+        25
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "shopfloor_text",
+        "synthetic_speech_transcript"
+      ],
+      "default_action_class": "capacity_reroute",
+      "domain_note": "Krankenstand im Verarbeitenden Gewerbe, Groessenordnung 5-6 % der Solltage (BKK/Destatis-Niveau). Fuer DIESE Firma nicht berichtet - kein Anhang nennt Fehlzeiten. Wirkt auf die Besetzung, nicht auf den Lohn: der laeuft weiter"
+    },
+    {
+      "error_class_id": "S-02",
+      "category": "person",
+      "name": "Verspaetung zum Schichtbeginn",
+      "target_table": "welt.besetzung",
+      "base_rate": 0.02,
+      "rate_basis": "je_person_tag",
+      "impact_type": "schichtbeginn_spaeter",
+      "median_impact_value": 30,
+      "impact_unit": "minuten",
+      "loopback_from_milestone": null,
+      "loopback_to_milestone": null,
+      "loopback_from_step_id": null,
+      "loopback_to_step_id": null,
+      "detail": "Schichtbeginn verspaetet, die Uebergabe bleibt unvollstaendig",
+      "visible_in": "welt.besetzung",
+      "default_step_id": 15,
+      "applicable_step_ids": [
+        13,
+        15,
+        17,
+        22,
+        25
+      ],
+      "detection_modalities": [
+        "shopfloor_text",
+        "synthetic_speech_transcript"
+      ],
+      "default_action_class": "capacity_reroute",
+      "domain_note": "Klein, aber nicht null - und der Grund, warum eine Schichtuebergabe manchmal unvollstaendig ist. Erzeugt kein Dokument ausser einer Stempelzeit"
+    },
+    {
+      "error_class_id": "S-03",
+      "category": "person",
+      "name": "Austritt",
+      "target_table": "welt.mitarbeiter_stamm",
+      "base_rate": 0.043,
+      "rate_basis": "je_person_jahr",
+      "impact_type": "stelle_unbesetzt",
+      "median_impact_value": 90,
+      "impact_unit": "tage",
+      "loopback_from_milestone": null,
+      "loopback_to_milestone": null,
+      "loopback_from_step_id": null,
+      "loopback_to_step_id": null,
+      "detail": "Stelle nach dem Austritt unbesetzt",
+      "visible_in": "welt.ereignisse",
+      "default_step_id": 12,
+      "applicable_step_ids": [
+        7,
+        12,
+        15,
+        22
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "shopfloor_text"
+      ],
+      "default_action_class": "capacity_reroute",
+      "domain_note": "Die Rate ist eine ANNAHME, keine Messung - die Marke stand bis zum 20.09.2026 auf [A] gerechnet und war damit falsch (K-62). Nachgerechnet: 183 Austritte auf die Summe der Jahreskopfzahlen (3.957) ergibt 0,0462; der Generator zieht mit FLUKTUATION = 0,07 und liefert gemessen 6,9 % je Personenjahr; die fruehere Bemerkung dieser Zeile rechnete 183/421/12 = 3,6 %. Der Nenner, der 0,043 ergaebe, waere 4.256 - den gibt es in der Welt nicht. Welche Rechnung gelten soll, ist eine offene Weltfrage; bis dahin steht hier die Marke, die stimmt. Die Nachbesetzungsdauer haengt an der Vakanzzeit fuer Zerspaner (makro.kapazitaet) und ist dort [M]"
+    },
+    {
+      "error_class_id": "S-04",
+      "category": "person",
+      "name": "Urlaub ueber Plan",
+      "target_table": "welt.besetzung",
+      "base_rate": 0.03,
+      "rate_basis": "je_person_tag",
+      "impact_type": "kapazitaet_faellt_aus",
+      "median_impact_value": 1,
+      "impact_unit": "tage",
+      "loopback_from_milestone": null,
+      "loopback_to_milestone": null,
+      "loopback_from_step_id": null,
+      "loopback_to_step_id": null,
+      "detail": "Urlaubstag ausserhalb der geplanten Betriebsruhe",
+      "visible_in": "welt.besetzung",
+      "default_step_id": 12,
+      "applicable_step_ids": [
+        12,
+        15,
+        17,
+        22
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "shopfloor_text"
+      ],
+      "default_action_class": "capacity_reroute",
+      "domain_note": "Zusaetzlich zur Betriebsruhe, die schon in makro.kalender steht. Nur der Teil, der NICHT geplant ist"
+    },
+    {
+      "error_class_id": "S-05",
+      "category": "maschine",
+      "name": "Ungeplanter Stillstand",
+      "target_table": "welt.maschinen",
+      "base_rate": 0.9,
+      "rate_basis": "je_maschine_jahr",
+      "impact_type": "maschine_steht",
+      "median_impact_value": 2,
+      "impact_unit": "tage",
+      "loopback_from_milestone": null,
+      "loopback_to_milestone": null,
+      "loopback_from_step_id": null,
+      "loopback_to_step_id": null,
+      "detail": "Ungeplanter Stillstand an der Anlage",
+      "visible_in": "welt.stoerereignisse",
+      "default_step_id": 15,
+      "applicable_step_ids": [
+        13,
+        15,
+        16,
+        17,
+        18,
+        19,
+        25
+      ],
+      "detection_modalities": [
+        "CNC-Ctrl-A_alarm",
+        "erp_ocel_event",
+        "shopfloor_text",
+        "synthetic_speech_transcript"
+      ],
+      "default_action_class": "capacity_reroute",
+      "domain_note": "Spindel, Steuerung, Werkzeugwechsler. Trifft die Zerspanung haerter als die Montage, weil dort die Engpassanlagen stehen (Ursache Kapazitaet Feinschlichten in welt.verzoegerungen)"
+    },
+    {
+      "error_class_id": "S-06",
+      "category": "maschine",
+      "name": "Jahreswartung",
+      "target_table": "welt.maschinen",
+      "base_rate": 1.0,
+      "rate_basis": "je_maschine_jahr",
+      "impact_type": "maschine_steht",
+      "median_impact_value": 3,
+      "impact_unit": "tage",
+      "loopback_from_milestone": null,
+      "loopback_to_milestone": null,
+      "loopback_from_step_id": null,
+      "loopback_to_step_id": null,
+      "detail": "Anlage steht zur Jahreswartung",
+      "visible_in": "welt.stoerereignisse",
+      "default_step_id": 15,
+      "applicable_step_ids": [
+        12,
+        15,
+        17,
+        25
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "shopfloor_text"
+      ],
+      "default_action_class": "capacity_reroute",
+      "domain_note": "GEPLANT, meist einmal jaehrlich und oft in der Betriebsruhe - deshalb faellt sie in der Kapazitaet kaum auf. Sie gehoert trotzdem hierher: eine Frage nach dem Stillstandsgrund muss beide Arten unterscheiden koennen"
+    },
+    {
+      "error_class_id": "S-07",
+      "category": "maschine",
+      "name": "Totalausfall ohne Reparatur",
+      "target_table": "welt.maschinen",
+      "base_rate": 0.015,
+      "rate_basis": "je_maschine_jahr",
+      "impact_type": "ausserplanmaessige_abschreibung",
+      "median_impact_value": null,
+      "impact_unit": null,
+      "loopback_from_milestone": "aus_anlage",
+      "loopback_to_milestone": "aus_anlage",
+      "loopback_from_step_id": null,
+      "loopback_to_step_id": null,
+      "detail": "Anlage faellt endgueltig aus, der Restbuchwert wird ausserplanmaessig abgeschrieben",
+      "visible_in": "welt.stoerereignisse",
+      "default_step_id": 15,
+      "applicable_step_ids": [
+        15,
+        17,
+        22,
+        25
+      ],
+      "detection_modalities": [
+        "CNC-Ctrl-A_alarm",
+        "erp_ocel_event",
+        "shopfloor_text",
+        "synthetic_speech_transcript"
+      ],
+      "default_action_class": "capacity_reroute",
+      "domain_note": "Der seltene Fall, der in den Anlagenspiegel durchschlaegt: der Restbuchwert wird ausserplanmaessig abgeschrieben. Abgaenge stehen dort [M] - welcher davon ein Defekt war, sagt der Spiegel nicht. Seit projekt_maschine.csv existiert, haelt er ausserdem die Projekte auf, die AUF DIESER Anlage liefen - 61 von 941 Verspaetungen. Vorher war das nicht zuweisbar. Die Zahl stieg am 17.08.2026 erst von 25 auf 39, weil die Zuordnung um Montage, Technikum und Messraum erweitert wurde (K-08), und dann auf 61, weil die Klimatisierung sieben Fuellaggregate ersetzt hat (V-06) und damit weniger, aber staerker belegte Anlagen im Park stehen - dieselben 38 Ausfaelle, aber mehr Projekte je Anlage, die sie treffen"
+    },
+    {
+      "error_class_id": "S-08",
+      "category": "material",
+      "name": "Engpass Rohstoff",
+      "target_table": "welt.bestellungen",
+      "base_rate": 0.04,
+      "rate_basis": "je_bestellung",
+      "impact_type": "lieferung_spaeter",
+      "median_impact_value": 21,
+      "impact_unit": "tage",
+      "loopback_from_milestone": "Materialbestellung",
+      "loopback_to_milestone": "Materialbestellung",
+      "loopback_from_step_id": 11,
+      "loopback_to_step_id": 11,
+      "detail": "Werkzeugstahl mit langer Wiederbeschaffungszeit",
+      "visible_in": "welt.bestellungen",
+      "default_step_id": 11,
+      "applicable_step_ids": [
+        11,
+        13
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "shopfloor_text",
+        "synthetic_speech_transcript"
+      ],
+      "default_action_class": "capacity_reroute",
+      "domain_note": "Werkzeugstahl mit langer Wiederbeschaffungszeit. Der Preisindex dazu ist [M] in makro.kosten; die Verfuegbarkeit ist es nicht"
+    },
+    {
+      "error_class_id": "S-09",
+      "category": "lieferung",
+      "name": "Lieferverzug Lieferant",
+      "target_table": "welt.bestellungen",
+      "base_rate": 0.042,
+      "rate_basis": "je_bestellung",
+      "impact_type": "lieferung_spaeter",
+      "median_impact_value": 14,
+      "impact_unit": "tage",
+      "loopback_from_milestone": null,
+      "loopback_to_milestone": null,
+      "loopback_from_step_id": null,
+      "loopback_to_step_id": null,
+      "detail": "Der Lieferant haelt den zugesagten Termin nicht",
+      "visible_in": "welt.bestellungen",
+      "default_step_id": 11,
+      "applicable_step_ids": [
+        11,
+        14
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "shopfloor_text"
+      ],
+      "default_action_class": "capacity_reroute",
+      "domain_note": "271 von 6.496 Bestellungen kamen zu spaet fuer den Bau. Die Zahl faellt aus der Terminierung heraus und ist deshalb [A], nicht gesetzt"
+    },
+    {
+      "error_class_id": "S-10",
+      "category": "lieferung",
+      "name": "Transportschaden",
+      "target_table": "welt.bestellungen",
+      "base_rate": 0.008,
+      "rate_basis": "je_bestellung",
+      "impact_type": "ersatzlieferung",
+      "median_impact_value": 10,
+      "impact_unit": "tage",
+      "loopback_from_milestone": null,
+      "loopback_to_milestone": null,
+      "loopback_from_step_id": null,
+      "loopback_to_step_id": null,
+      "detail": "Ware bei der Anlieferung beschaedigt, Ersatzlieferung noetig",
+      "visible_in": "welt.stoerereignisse",
+      "default_step_id": 11,
+      "applicable_step_ids": [
+        11
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "shopfloor_text"
+      ],
+      "default_action_class": "capacity_reroute",
+      "domain_note": "Beschaedigte Ware bei der Anlieferung. Loest eine Reklamation an den Lieferanten und eine Ersatzlieferung aus - und beim Kunden dieselbe Kette in die andere Richtung, siehe S-19"
+    },
+    {
+      "error_class_id": "S-11",
+      "category": "lieferung",
+      "name": "Falsch- oder Teillieferung",
+      "target_table": "welt.bestellungen",
+      "base_rate": 0.012,
+      "rate_basis": "je_bestellung",
+      "impact_type": "lieferung_spaeter",
+      "median_impact_value": 7,
+      "impact_unit": "tage",
+      "loopback_from_milestone": null,
+      "loopback_to_milestone": null,
+      "loopback_from_step_id": null,
+      "loopback_to_step_id": null,
+      "detail": "Menge oder Position weicht vom Auftrag ab, faellt erst im Wareneingang auf",
+      "visible_in": "welt.stoerereignisse",
+      "default_step_id": 11,
+      "applicable_step_ids": [
+        11
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "shopfloor_text"
+      ],
+      "default_action_class": "capacity_reroute",
+      "domain_note": "Menge oder Position weicht ab. Faellt erst im Wareneingang auf, also nach der Zusage - deshalb wirkt sie voll auf den Termin"
+    },
+    {
+      "error_class_id": "S-12",
+      "category": "lieferung",
+      "name": "Zollverzug Drittland",
+      "target_table": "welt.bestellungen",
+      "base_rate": 0.02,
+      "rate_basis": "je_bestellung",
+      "impact_type": "lieferung_spaeter",
+      "median_impact_value": 5,
+      "impact_unit": "tage",
+      "loopback_from_milestone": null,
+      "loopback_to_milestone": null,
+      "loopback_from_step_id": null,
+      "loopback_to_step_id": null,
+      "detail": "Die Abfertigung im Drittland haengt",
+      "visible_in": "welt.stoerereignisse",
+      "default_step_id": 11,
+      "applicable_step_ids": [
+        11,
+        32
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "shopfloor_text"
+      ],
+      "default_action_class": "capacity_reroute",
+      "domain_note": "69 % Drittlandanteil ist [M] (Lagebericht). Wie oft die Abfertigung haengt, ist es nicht"
+    },
+    {
+      "error_class_id": "S-13",
+      "category": "lieferung",
+      "name": "Verzug aus dem Schwesterwerk Plant-Asia",
+      "target_table": "modell.schwesterwerke",
+      "base_rate": 0.1,
+      "rate_basis": "je_verlagertes_projekt",
+      "impact_type": "lieferung_spaeter",
+      "median_impact_value": 28,
+      "impact_unit": "tage",
+      "loopback_from_milestone": "Materialbestellung",
+      "loopback_to_milestone": "Materialbestellung",
+      "loopback_from_step_id": 11,
+      "loopback_to_step_id": 11,
+      "detail": "Seefracht, chinesische Feiertage und Zoll auf dem Weg aus Plant-Asia",
+      "visible_in": "welt.stoerereignisse",
+      "default_step_id": 11,
+      "applicable_step_ids": [
+        11,
+        15
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "shopfloor_text",
+        "synthetic_speech_transcript"
+      ],
+      "default_action_class": "capacity_reroute",
+      "domain_note": "Seefracht, chinesische Feiertage (das Fruehlingsfest schliesst rund zwei Wochen), Zoll und geopolitische Einschraenkungen. Trifft nur Bestellungen bei PrecisionMold (Plant-Asia) - einer eigenen GESELLSCHAFT, nicht einem Standort, siehe schwesterwerke.csv. Der Verzug erreicht den Kunden ungefiltert, weil dazwischen kein Puffer liegt"
+    },
+    {
+      "error_class_id": "S-14",
+      "category": "fertigung",
+      "name": "Ausschuss Einsatz oder Elektrode",
+      "target_table": "welt.stueckliste",
+      "base_rate": 0.03,
+      "rate_basis": "je_position",
+      "impact_type": "neu_fertigen",
+      "median_impact_value": 5,
+      "impact_unit": "tage",
+      "loopback_from_milestone": null,
+      "loopback_to_milestone": null,
+      "loopback_from_step_id": null,
+      "loopback_to_step_id": null,
+      "detail": "Einsatz oder Elektrode als Ausschuss, Neufertigung noetig",
+      "visible_in": "welt.stoerereignisse",
+      "default_step_id": 15,
+      "applicable_step_ids": [
+        15,
+        16,
+        17,
+        19
+      ],
+      "detection_modalities": [
+        "cmm_micrometer",
+        "shopfloor_text",
+        "synthetic_speech_transcript"
+      ],
+      "default_action_class": "mechanical_rework_tuschieren",
+      "domain_note": "Der Teil des Materialaufwands, der zweimal bezahlt wird. Die GuV zeigt ihn nicht getrennt - Ausschuss steckt im Materialaufwand [M] und ist dort nicht herausloesbar"
+    },
+    {
+      "error_class_id": "S-15",
+      "category": "fertigung",
+      "name": "Nacharbeit nach Bemusterung",
+      "target_table": "welt.werkzeuge",
+      "base_rate": 0.184,
+      "rate_basis": "je_projekt",
+      "impact_type": "projekt_spaeter",
+      "median_impact_value": 30,
+      "impact_unit": "tage",
+      "loopback_from_milestone": "Bemusterung/Einfahren",
+      "loopback_to_milestone": "Montage/Tuschieren",
+      "loopback_from_step_id": 25,
+      "loopback_to_step_id": 22,
+      "detail": "Nacharbeit nach der Bemusterung",
+      "visible_in": "welt.verzoegerungen",
+      "default_step_id": 25,
+      "applicable_step_ids": [
+        25,
+        26,
+        27,
+        28
+      ],
+      "detection_modalities": [
+        "euromap63_plc",
+        "cmm_micrometer",
+        "shopfloor_text",
+        "synthetic_speech_transcript"
+      ],
+      "default_action_class": "mechanical_rework_tuschieren",
+      "domain_note": "253 von 941 verzoegerten Projekten. Seit belegte Vorfaelle die Laengenregel schlagen, ist sie nicht mehr die haeufigste Ursache - was vorher pauschal Nacharbeit hiess, ist teils ein Konstruktionsfehler (S-16) oder ein Maschinendefekt (S-07)"
+    },
+    {
+      "error_class_id": "S-16",
+      "category": "fertigung",
+      "name": "Fehlerhaftes Modelldesign",
+      "target_table": "welt.werkzeuge",
+      "base_rate": 0.05,
+      "rate_basis": "je_projekt",
+      "impact_type": "projekt_spaeter",
+      "median_impact_value": 25,
+      "impact_unit": "tage",
+      "loopback_from_milestone": "Montage/Tuschieren",
+      "loopback_to_milestone": "Konstruktion",
+      "loopback_from_step_id": 22,
+      "loopback_to_step_id": 8,
+      "detail": "Konstruktionsfehler, der erst im Tuschieren auffaellt",
+      "visible_in": "welt.verzoegerungen",
+      "default_step_id": 22,
+      "applicable_step_ids": [
+        8,
+        22,
+        23
+      ],
+      "detection_modalities": [
+        "shopfloor_text",
+        "cmm_micrometer",
+        "synthetic_speech_transcript"
+      ],
+      "default_action_class": "cad_revision_internal",
+      "domain_note": "Konstruktionsfehler, der erst im Tuschieren auffaellt - anders als der Aenderungsantrag des Kunden (S-17) ist er UNSER Fehler. Die Unterscheidung ist der Punkt: sie entscheidet, wer den Nachtrag bezahlt. Zugewiesen wird er ueber zwei Groessen, die in den Daten stehen: erste Generation eines Bauteils (keine Vorgaengerin, aus der man gelernt haette) und eine mehrteilige Bauart - 63 von 941"
+    },
+    {
+      "error_class_id": "S-17",
+      "category": "projekt",
+      "name": "Aenderungsantrag Kunde",
+      "target_table": "welt.werkzeuge",
+      "base_rate": 0.134,
+      "rate_basis": "je_projekt",
+      "impact_type": "projekt_spaeter",
+      "median_impact_value": 21,
+      "impact_unit": "tage",
+      "loopback_from_milestone": "Designfreigabe Kunde",
+      "loopback_to_milestone": "Konstruktion",
+      "loopback_from_step_id": 9,
+      "loopback_to_step_id": 8,
+      "detail": "Aenderungsantrag des Kunden nach der Designfreigabe",
+      "visible_in": "welt.verzoegerungen",
+      "default_step_id": 9,
+      "applicable_step_ids": [
+        8,
+        9,
+        10
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "shopfloor_text",
+        "synthetic_speech_transcript"
+      ],
+      "default_action_class": "customer_change_order",
+      "domain_note": "178 von 941. Die einzige Rueckwaertskante im Ablauf und der teuerste Vorgang (choreografie.md Par.2)"
+    },
+    {
+      "error_class_id": "S-18",
+      "category": "zahlung",
+      "name": "Zahlungsverzug Kunde",
+      "target_table": "welt.zahlungen",
+      "base_rate": 0.791,
+      "rate_basis": "je_zahlung",
+      "impact_type": "geld_spaeter",
+      "median_impact_value": 12,
+      "impact_unit": "tage",
+      "loopback_from_milestone": null,
+      "loopback_to_milestone": null,
+      "loopback_from_step_id": null,
+      "loopback_to_step_id": null,
+      "detail": "Rechnung nach dem Faelligkeitstag bezahlt",
+      "visible_in": "welt.zahlungen",
+      "default_step_id": 35,
+      "applicable_step_ids": [
+        30,
+        31,
+        35
+      ],
+      "detection_modalities": [
+        "erp_ocel_event"
+      ],
+      "default_action_class": "capacity_reroute",
+      "domain_note": "4.353 von 5.501 Zahlungen gingen nach dem Faelligkeitstag ein - seit Skonto (S-20) modelliert ist, zahlen 325 davon FRUEHER, und die Rate ist entsprechend gesunken. Seit den Rueckwaertsschritten (K-12) wird eine Rate erst fakturiert, wenn ihr Meilenstein WIRKLICH steht, also nach dem letzten Durchlauf - das verschiebt 18 Zahlungen ueber die Faelligkeit hinweg. Die Hoehe je Kunde steckt in zahlungsmoral_tage - einer LATENTEN Groesse (T13), die nirgends berichtet wird und genau deshalb eine gute Frage ist"
+    },
+    {
+      "error_class_id": "S-19",
+      "category": "zahlung",
+      "name": "Erstattung nach Reklamation",
+      "target_table": "welt.zahlungen",
+      "base_rate": 0.0095,
+      "rate_basis": "je_schlussrate",
+      "impact_type": "geld_zurueck",
+      "median_impact_value": null,
+      "impact_unit": null,
+      "loopback_from_milestone": null,
+      "loopback_to_milestone": null,
+      "loopback_from_step_id": null,
+      "loopback_to_step_id": null,
+      "detail": "Gutschrift nach Reklamation, das Vorzeichen der Zahlung dreht sich",
+      "visible_in": "welt.zahlungen",
+      "default_step_id": 34,
+      "applicable_step_ids": [
+        33,
+        34,
+        35
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "shopfloor_text"
+      ],
+      "default_action_class": "customer_change_order",
+      "domain_note": "Gutschrift bei beschaedigter Lieferung oder Mangel. Dreht das Vorzeichen einer Zahlung um - und ist der Grund, warum eine Summe ueber betrag_eur ohne die Art falsch ist"
+    },
+    {
+      "error_class_id": "S-20",
+      "category": "zahlung",
+      "name": "Skontoabzug",
+      "target_table": "welt.zahlungen",
+      "base_rate": 0.162,
+      "rate_basis": "je_skontofaehige_rate",
+      "impact_type": "geld_frueher",
+      "median_impact_value": -14,
+      "impact_unit": "tage",
+      "loopback_from_milestone": null,
+      "loopback_to_milestone": null,
+      "loopback_from_step_id": null,
+      "loopback_to_step_id": null,
+      "detail": "Kunde zahlt frueh und zieht Skonto",
+      "visible_in": "welt.zahlungen",
+      "default_step_id": 35,
+      "applicable_step_ids": [
+        35
+      ],
+      "detection_modalities": [
+        "erp_ocel_event"
+      ],
+      "default_action_class": "parameter_retune",
+      "domain_note": "Kunde zahlt frueh und zieht Skonto. Verkuerzt die Forderungsreichweite und kostet Marge - beides gehoert zusammen betrachtet"
+    },
+    {
+      "error_class_id": "S-21",
+      "category": "kommunikation",
+      "name": "CC vergessen",
+      "target_table": "modell.verteiler",
+      "base_rate": 0.25,
+      "rate_basis": "je_nachricht_ohne_pflicht",
+      "impact_type": "information_bleibt_bei_einer_person",
+      "median_impact_value": null,
+      "impact_unit": null,
+      "loopback_from_milestone": null,
+      "loopback_to_milestone": null,
+      "loopback_from_step_id": null,
+      "loopback_to_step_id": null,
+      "detail": "Pflicht-CC vergessen, die Information bleibt bei einer Person",
+      "visible_in": "modell.verteiler",
+      "default_step_id": 6,
+      "applicable_step_ids": [
+        4,
+        6,
+        11,
+        22,
+        30
+      ],
+      "detection_modalities": [
+        "shopfloor_text",
+        "synthetic_speech_transcript"
+      ],
+      "default_action_class": "parameter_retune",
+      "domain_note": "Der Befund N-3 als Rate. Betrifft nur Nachrichten mit cc_pflicht=nein; wo zusaetzlich zweitbeleg=keiner steht, ist die Information danach WEG. Das ist kein Fehler des Korpus, sondern seine Messstelle"
+    },
+    {
+      "error_class_id": "S-22",
+      "category": "kommunikation",
+      "name": "Nachricht an falschen Empfaenger",
+      "target_table": "welt.vorgaenge",
+      "base_rate": 0.01,
+      "rate_basis": "je_nachricht",
+      "impact_type": "verzoegerung_bis_bemerkt",
+      "median_impact_value": 3,
+      "impact_unit": "tage",
+      "loopback_from_milestone": null,
+      "loopback_to_milestone": null,
+      "loopback_from_step_id": null,
+      "loopback_to_step_id": null,
+      "detail": "Nachricht an den falschen Empfaenger",
+      "visible_in": null,
+      "default_step_id": 12,
+      "applicable_step_ids": [
+        5,
+        9,
+        12,
+        22,
+        30
+      ],
+      "detection_modalities": [
+        "shopfloor_text",
+        "synthetic_speech_transcript"
+      ],
+      "default_action_class": "parameter_retune",
+      "domain_note": "Ohne Zweitbeleg - deshalb ist sichtbar_in leer. Genau das macht sie zur schwierigsten Frage: es gibt kein Dokument, das den Fehler benennt, nur eines, das an der falschen Stelle liegt"
+    },
+    {
+      "error_class_id": "S-23",
+      "category": "kommunikation",
+      "name": "Protokoll nennt eine Zahl aus dem Gedaechtnis",
+      "target_table": "welt.vorgaenge",
+      "base_rate": 0.3,
+      "rate_basis": "je_protokoll",
+      "impact_type": "zahl_weicht_ab",
+      "median_impact_value": null,
+      "impact_unit": null,
+      "loopback_from_milestone": null,
+      "loopback_to_milestone": null,
+      "loopback_from_step_id": null,
+      "loopback_to_step_id": null,
+      "detail": "Das Protokoll nennt eine Zahl aus dem Gedaechtnis",
+      "visible_in": "mess.abschluss",
+      "default_step_id": 35,
+      "applicable_step_ids": [
+        3,
+        6,
+        30,
+        35
+      ],
+      "detection_modalities": [
+        "shopfloor_text",
+        "erp_ocel_event"
+      ],
+      "default_action_class": "parameter_retune",
+      "domain_note": "Das Besprechungsprotokoll ist die autoritative Fehlerquelle: es rundet und erinnert falsch, und es wird trotzdem zitiert. Der Abgleich gegen den Abschluss ist die zweite Quelle"
+    },
+    {
+      "error_class_id": "S-24",
+      "category": "messung",
+      "name": "Mass ausserhalb Toleranz",
+      "target_table": "welt.werkzeuge",
+      "base_rate": 0.18,
+      "rate_basis": "je_messung",
+      "impact_type": "nacharbeit",
+      "median_impact_value": 2,
+      "impact_unit": "tage",
+      "loopback_from_milestone": null,
+      "loopback_to_milestone": null,
+      "loopback_from_step_id": null,
+      "loopback_to_step_id": null,
+      "detail": "Mass ausserhalb der Zeichnungstoleranz",
+      "visible_in": null,
+      "default_step_id": 20,
+      "applicable_step_ids": [
+        15,
+        17,
+        19,
+        20,
+        22,
+        25,
+        27
+      ],
+      "detection_modalities": [
+        "cmm_micrometer",
+        "shopfloor_text",
+        "synthetic_speech_transcript"
+      ],
+      "default_action_class": "mechanical_rework_tuschieren",
+      "domain_note": "Fuehrt in S-15 hinein, wenn es nach der Bemusterung passiert. Davor ist es normaler Werkstattbetrieb und erzeugt nur eine Zeile im Messprotokoll"
+    },
+    {
+      "error_class_id": "S-25",
+      "category": "fertigung",
+      "name": "Kapazitaet Feinschlichten",
+      "target_table": "welt.maschinen",
+      "base_rate": 0.227,
+      "rate_basis": "je_projekt",
+      "impact_type": "projekt_spaeter",
+      "median_impact_value": 30,
+      "impact_unit": "tage",
+      "loopback_from_milestone": null,
+      "loopback_to_milestone": null,
+      "loopback_from_step_id": null,
+      "loopback_to_step_id": null,
+      "detail": "Kapazitaet Feinschlichten reicht fuer die gleichzeitig laufenden Projekte nicht",
+      "visible_in": "welt.verzoegerungen",
+      "default_step_id": 15,
+      "applicable_step_ids": [
+        12,
+        15,
+        19
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "shopfloor_text",
+        "synthetic_speech_transcript"
+      ],
+      "default_action_class": "capacity_reroute",
+      "domain_note": "316 von 941. KEINE Stoerung im engeren Sinn, sondern ein Engpass: 17 von 261 Anlagen schaffen 2 um oder besser (aus dem Katalog gemessen). Steht trotzdem hier, weil eine Frage nach dem Verzugsgrund sie nicht von einem Defekt unterscheiden koennte, wenn sie fehlte"
+    },
+    {
+      "error_class_id": "S-26",
+      "category": "projekt",
+      "name": "Kunde antwortet verzoegert",
+      "target_table": "welt.angebote",
+      "base_rate": 1.82,
+      "rate_basis": "je_angebot",
+      "impact_type": "entscheidung_spaeter",
+      "median_impact_value": 9,
+      "impact_unit": "tage",
+      "loopback_from_milestone": null,
+      "loopback_to_milestone": null,
+      "loopback_from_step_id": null,
+      "loopback_to_step_id": null,
+      "detail": "Der Kunde antwortet verzoegert, jede Klaerungsrunde kostet einen Zyklus",
+      "visible_in": "welt.angebote",
+      "default_step_id": 5,
+      "applicable_step_ids": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "shopfloor_text"
+      ],
+      "default_action_class": "customer_change_order",
+      "domain_note": "Mittlere Zahl der Klaerungsrunden bei verlorenen Angeboten - jede kostet einen Zyklus. Die Rate ist hier KEINE Wahrscheinlichkeit, sondern eine Anzahl je Angebot; rate_bezug sagt das. Der Punkt aus N-6: der Prozess hat zwei Seiten, und die Kundenseite bestimmt die Durchlaufzeit mit"
+    },
+    {
+      "error_class_id": "S-27",
+      "category": "projekt",
+      "name": "Kapazitaetsabstimmung mit Schwesterwerk",
+      "target_table": "modell.schwesterwerke",
+      "base_rate": 0.08,
+      "rate_basis": "je_projekt",
+      "impact_type": "arbeit_teilweise_verlagert",
+      "median_impact_value": null,
+      "impact_unit": null,
+      "loopback_from_milestone": null,
+      "loopback_to_milestone": null,
+      "loopback_from_step_id": null,
+      "loopback_to_step_id": null,
+      "detail": "Kapazitaet und Machbarkeit mit dem Schwesterwerk abgestimmt",
+      "visible_in": "welt.stoerereignisse",
+      "default_step_id": 15,
+      "applicable_step_ids": [
+        2,
+        12,
+        15,
+        16,
+        24
+      ],
+      "detection_modalities": [
+        "erp_ocel_event",
+        "shopfloor_text",
+        "synthetic_speech_transcript"
+      ],
+      "default_action_class": "external_press_trial",
+      "domain_note": "KEINE Stoerung, sondern der Normalfall bei Lastspitzen: Formeinsaetze oder Elektroden werden bei PrecisionMold (Plant-Asia) oder (Switzerland) gefertigt, wenn die eigene Feinschlicht-Kapazitaet nicht reicht (siehe S-25). Der Punkt aus N-6: die Machbarkeits- und Kapazitaetsentscheidung faellt NICHT allein in Plant-South - sie ist Korrespondenz zwischen zwei Gesellschaften, mit Verrechnungspreis und ohne gemeinsame Kostenstelle"
+    },
+    {
+      "error_class_id": "S-28",
+      "category": "messung",
+      "name": "Ausfall der Klimatisierung",
+      "target_table": "welt.maschinen",
+      "base_rate": 0.8,
+      "rate_basis": "je_maschine_jahr",
+      "impact_type": "messungen_des_tages_fragwuerdig",
+      "median_impact_value": 1,
+      "impact_unit": "tage",
+      "loopback_from_milestone": null,
+      "loopback_to_milestone": null,
+      "loopback_from_step_id": null,
+      "loopback_to_step_id": null,
+      "detail": "Klimatisierung ausgefallen - die Messungen dieses Tages stehen unter Vorbehalt",
+      "visible_in": "welt.stoerereignisse",
+      "default_step_id": 20,
+      "applicable_step_ids": [
+        15,
+        19,
+        20,
+        22,
+        27
+      ],
+      "detection_modalities": [
+        "cmm_micrometer",
+        "erp_ocel_event",
+        "shopfloor_text",
+        "synthetic_speech_transcript"
+      ],
+      "default_action_class": "parameter_retune",
+      "domain_note": "Der Charter fuehrt die Klimatisierung viermal als produktionskritisch (Par.1.5, 3.3, 3.4, 3.5): im Messraum wegen des Mikrometerbereichs, in der Halle wegen der Waermeausdehnung. Bis zum 17.08.2026 gab es sie als Anlage nicht (V-06). Der Haertefall ist nicht der Ausfall selbst, sondern seine Spur: alle Messungen des Tages werden fragwuerdig, und KEIN Messprotokoll sagt das. Die Verbindung entsteht ausschliesslich ueber das Datum - wer nach der Ursache einer Massabweichung sucht, muss zwei Tabellen ueber den Tag verbinden, sonst findet er nichts. Keine Rueckwaertskante: wie beim Engpass S-25 wird kein Schritt wiederholt, die Messung ist nur unsicher. Die Rate ist [S] - kein Abschluss und kein Katalog misst Klimaausfaelle -, aber altersgewichtet: die Halle ist seit 2006 klimatisiert, der Messraum seit 2011, und der Park ist laut Anlagenspiegel zu 90-93 Prozent abgeschrieben"
+    }
+  ],
+  "forward_edges": [
+    {
+      "from_step_id": 1,
+      "to_step_id": 2,
+      "edge_type": "NEXT_STEP"
+    },
+    {
+      "from_step_id": 2,
+      "to_step_id": 3,
+      "edge_type": "NEXT_STEP"
+    },
+    {
+      "from_step_id": 3,
+      "to_step_id": 4,
+      "edge_type": "NEXT_STEP"
+    },
+    {
+      "from_step_id": 4,
+      "to_step_id": 5,
+      "edge_type": "NEXT_STEP"
+    },
+    {
+      "from_step_id": 5,
+      "to_step_id": 6,
+      "edge_type": "NEXT_STEP"
+    },
+    {
+      "from_step_id": 6,
+      "to_step_id": 7,
+      "edge_type": "NEXT_STEP"
+    },
+    {
+      "from_step_id": 7,
+      "to_step_id": 8,
+      "edge_type": "NEXT_STEP"
+    },
+    {
+      "from_step_id": 8,
+      "to_step_id": 9,
+      "edge_type": "NEXT_STEP"
+    },
+    {
+      "from_step_id": 9,
+      "to_step_id": 10,
+      "edge_type": "NEXT_STEP"
+    },
+    {
+      "from_step_id": 10,
+      "to_step_id": 11,
+      "edge_type": "NEXT_STEP"
+    },
+    {
+      "from_step_id": 11,
+      "to_step_id": 12,
+      "edge_type": "NEXT_STEP"
+    },
+    {
+      "from_step_id": 12,
+      "to_step_id": 13,
+      "edge_type": "NEXT_STEP"
+    },
+    {
+      "from_step_id": 13,
+      "to_step_id": 14,
+      "edge_type": "NEXT_STEP"
+    },
+    {
+      "from_step_id": 14,
+      "to_step_id": 15,
+      "edge_type": "NEXT_STEP"
+    },
+    {
+      "from_step_id": 15,
+      "to_step_id": 16,
+      "edge_type": "NEXT_STEP"
+    },
+    {
+      "from_step_id": 16,
+      "to_step_id": 17,
+      "edge_type": "NEXT_STEP"
+    },
+    {
+      "from_step_id": 17,
+      "to_step_id": 18,
+      "edge_type": "NEXT_STEP"
+    },
+    {
+      "from_step_id": 18,
+      "to_step_id": 19,
+      "edge_type": "NEXT_STEP"
+    },
+    {
+      "from_step_id": 19,
+      "to_step_id": 20,
+      "edge_type": "NEXT_STEP"
+    },
+    {
+      "from_step_id": 20,
+      "to_step_id": 21,
+      "edge_type": "NEXT_STEP"
+    },
+    {
+      "from_step_id": 21,
+      "to_step_id": 22,
+      "edge_type": "NEXT_STEP"
+    },
+    {
+      "from_step_id": 22,
+      "to_step_id": 23,
+      "edge_type": "NEXT_STEP"
+    },
+    {
+      "from_step_id": 23,
+      "to_step_id": 24,
+      "edge_type": "NEXT_STEP"
+    },
+    {
+      "from_step_id": 24,
+      "to_step_id": 25,
+      "edge_type": "NEXT_STEP"
+    },
+    {
+      "from_step_id": 25,
+      "to_step_id": 26,
+      "edge_type": "NEXT_STEP"
+    },
+    {
+      "from_step_id": 26,
+      "to_step_id": 27,
+      "edge_type": "NEXT_STEP"
+    },
+    {
+      "from_step_id": 27,
+      "to_step_id": 28,
+      "edge_type": "NEXT_STEP"
+    },
+    {
+      "from_step_id": 28,
+      "to_step_id": 29,
+      "edge_type": "NEXT_STEP"
+    },
+    {
+      "from_step_id": 29,
+      "to_step_id": 30,
+      "edge_type": "NEXT_STEP"
+    },
+    {
+      "from_step_id": 30,
+      "to_step_id": 31,
+      "edge_type": "NEXT_STEP"
+    },
+    {
+      "from_step_id": 31,
+      "to_step_id": 32,
+      "edge_type": "NEXT_STEP"
+    },
+    {
+      "from_step_id": 32,
+      "to_step_id": 33,
+      "edge_type": "NEXT_STEP"
+    },
+    {
+      "from_step_id": 33,
+      "to_step_id": 34,
+      "edge_type": "NEXT_STEP"
+    },
+    {
+      "from_step_id": 34,
+      "to_step_id": 35,
+      "edge_type": "NEXT_STEP"
+    }
+  ],
+  "loopback_edges": [
+    {
+      "from_step_id": 11,
+      "to_step_id": 11,
+      "error_class_id": "S-08",
+      "error_name": "Engpass Rohstoff",
+      "from_milestone": "Materialbestellung",
+      "to_milestone": "Materialbestellung",
+      "is_rework_loop": false,
+      "is_billable_eco": false
+    },
+    {
+      "from_step_id": 11,
+      "to_step_id": 11,
+      "error_class_id": "S-13",
+      "error_name": "Verzug aus dem Schwesterwerk Plant-Asia",
+      "from_milestone": "Materialbestellung",
+      "to_milestone": "Materialbestellung",
+      "is_rework_loop": false,
+      "is_billable_eco": false
+    },
+    {
+      "from_step_id": 25,
+      "to_step_id": 22,
+      "error_class_id": "S-15",
+      "error_name": "Nacharbeit nach Bemusterung",
+      "from_milestone": "Bemusterung/Einfahren",
+      "to_milestone": "Montage/Tuschieren",
+      "is_rework_loop": true,
+      "is_billable_eco": false
+    },
+    {
+      "from_step_id": 22,
+      "to_step_id": 8,
+      "error_class_id": "S-16",
+      "error_name": "Fehlerhaftes Modelldesign",
+      "from_milestone": "Montage/Tuschieren",
+      "to_milestone": "Konstruktion",
+      "is_rework_loop": true,
+      "is_billable_eco": false
+    },
+    {
+      "from_step_id": 9,
+      "to_step_id": 8,
+      "error_class_id": "S-17",
+      "error_name": "Aenderungsantrag Kunde",
+      "from_milestone": "Designfreigabe Kunde",
+      "to_milestone": "Konstruktion",
+      "is_rework_loop": true,
+      "is_billable_eco": true
+    }
+  ],
+  "approval_gates": [
+    {
+      "regel_id": "FR-ANG-GF",
+      "vorgangsart": "angebot",
+      "gegenstand": "Angebotsabgabe",
+      "schwelle_eur": 500000,
+      "entscheider_rolle": "Geschaeftsfuehrung",
+      "entscheider_bereich": "A1",
+      "vier_augen": "nein",
+      "ausnahme_quote": 0.05,
+      "herkunft": "[S] Schwelle",
+      "bemerkung": "../choreografie.md Par.1 woertlich. Trifft 51,4 % der Angebote - Routine, nicht Eskalation. Bleibt als erste Stufe stehen, weil das Dokument sie nennt"
+    },
+    {
+      "regel_id": "FR-ANG-HOLD",
+      "vorgangsart": "angebot",
+      "gegenstand": "Angebotsabgabe",
+      "schwelle_eur": 1000000,
+      "entscheider_rolle": "Holding",
+      "entscheider_bereich": "A1",
+      "vier_augen": "ja",
+      "ausnahme_quote": 0.02,
+      "herkunft": "[S] Schwelle",
+      "bemerkung": "Zweite Stufe, damit die Freigabe wieder eskaliert: 10,7 % der Angebote. Die Holding als Entscheider ist [M] belegt - Ergebnisabfuehrungsvertrag und monatliches Konzernreporting stehen in allen zwoelf Abschluessen"
+    },
+    {
+      "regel_id": "FR-INV-GF",
+      "vorgangsart": "investition",
+      "gegenstand": "Anlagenbeschaffung",
+      "schwelle_eur": 100000,
+      "entscheider_rolle": "Geschaeftsfuehrung",
+      "entscheider_bereich": "A1",
+      "vier_augen": "nein",
+      "ausnahme_quote": 0.03,
+      "herkunft": "[S] Schwelle",
+      "bemerkung": "Noch nicht emittiert - gehoert zum Investitionsvorgang (V-10). Steht hier, damit die Regel vor dem Generator existiert und nicht danach"
+    },
+    {
+      "regel_id": "FR-INV-HOLD",
+      "vorgangsart": "investition",
+      "gegenstand": "Anlagenbeschaffung",
+      "schwelle_eur": 250000,
+      "entscheider_rolle": "Holding",
+      "entscheider_bereich": "A1",
+      "vier_augen": "ja",
+      "ausnahme_quote": 0.02,
+      "herkunft": "[S] Schwelle",
+      "bemerkung": "dito. Der Anlagenspiegel misst Zugaenge bis in die Millionen, eine Konzernfreigabe ist dort der Normalfall"
+    },
+    {
+      "regel_id": "FR-NACH-PL",
+      "vorgangsart": "nachtrag",
+      "gegenstand": "Nachtragsangebot",
+      "schwelle_eur": 25000,
+      "entscheider_rolle": "Projektleitung",
+      "entscheider_bereich": "A4",
+      "vier_augen": "nein",
+      "ausnahme_quote": 0.08,
+      "herkunft": "[S] Schwelle",
+      "bemerkung": "Der Nachtrag ist laut choreografie.md Par.2 der teuerste Vorgang der Welt und hat trotzdem die niedrigste Schwelle - genau deshalb die hoechste Ausnahmequote: unter Termindruck wird er oft erteilt und spaeter begruendet"
+    }
+  ],
+  "departments": [
+    {
+      "bereich_code": "A1",
+      "name": "Geschaeftsfuehrung",
+      "seite": "Buero",
+      "kopfzahl_2021": 2,
+      "typische_rolle": "Geschaeftsfuehrer",
+      "schreibt": "Berichte an die Holding, Freigaben"
+    },
+    {
+      "bereich_code": "A10",
+      "name": "Personal",
+      "seite": "Buero",
+      "kopfzahl_2021": 3,
+      "typische_rolle": "Personalreferent",
+      "schreibt": "Vertraege, Zeitwirtschaft, Ausbildung"
+    },
+    {
+      "bereich_code": "A11",
+      "name": "IT",
+      "seite": "Buero",
+      "kopfzahl_2021": 3,
+      "typische_rolle": "IT-Administrator",
+      "schreibt": "Tickets, Assets, Lizenzen"
+    },
+    {
+      "bereich_code": "A2",
+      "name": "Konstruktion",
+      "seite": "Buero",
+      "kopfzahl_2021": 22,
+      "typische_rolle": "Konstrukteur",
+      "schreibt": "3D-Modelle, Zeichnungen, Aenderungsmitteilungen"
+    },
+    {
+      "bereich_code": "A3",
+      "name": "CAM-Programmierung",
+      "seite": "Buero",
+      "kopfzahl_2021": 12,
+      "typische_rolle": "CAM-Programmierer",
+      "schreibt": "NC-Programme"
+    },
+    {
+      "bereich_code": "A4",
+      "name": "Projektmanagement",
+      "seite": "Buero",
+      "kopfzahl_2021": 8,
+      "typische_rolle": "Projektleiter",
+      "schreibt": "Projektplan, Meilensteine, Kundenkorrespondenz"
+    },
+    {
+      "bereich_code": "A5",
+      "name": "Arbeitsvorbereitung",
+      "seite": "Buero",
+      "kopfzahl_2021": 5,
+      "typische_rolle": "Arbeitsvorbereiter",
+      "schreibt": "Kapazitaetsplanung, Belegung, Rueckstandsliste"
+    },
+    {
+      "bereich_code": "A6",
+      "name": "Vertrieb + Innendienst",
+      "seite": "Buero",
+      "kopfzahl_2021": 8,
+      "typische_rolle": "Vertriebsingenieur",
+      "schreibt": "Angebote, Kalkulation, Besuchsberichte"
+    },
+    {
+      "bereich_code": "A7",
+      "name": "Einkauf",
+      "seite": "Buero",
+      "kopfzahl_2021": 4,
+      "typische_rolle": "Einkaeufer",
+      "schreibt": "Bestellungen, Lieferantenkorrespondenz"
+    },
+    {
+      "bereich_code": "A8",
+      "name": "Qualitaetsmanagement",
+      "seite": "Buero",
+      "kopfzahl_2021": 6,
+      "typische_rolle": "QM-Beauftragter",
+      "schreibt": "QM-Handbuch, Reklamationen, 8D, Audits"
+    },
+    {
+      "bereich_code": "A9",
+      "name": "Finanzen / Controlling",
+      "seite": "Buero",
+      "kopfzahl_2021": 6,
+      "typische_rolle": "Controller",
+      "schreibt": "HGB-Abschluss und US-GAAP-Reporting"
+    },
+    {
+      "bereich_code": "G1",
+      "name": "Zerspanung / HSC-Fraesen",
+      "seite": "Halle",
+      "kopfzahl_2021": 38,
+      "typische_rolle": "Zerspanungsmechaniker",
+      "schreibt": "NC-Programme, Werkzeugbruchmeldung, Schichtnotiz"
+    },
+    {
+      "bereich_code": "G2",
+      "name": "Elektrodenfertigung",
+      "seite": "Halle",
+      "kopfzahl_2021": 12,
+      "typische_rolle": "Zerspanungsmechaniker",
+      "schreibt": "Grafit-/Kupferverbrauch, Elektrodenliste"
+    },
+    {
+      "bereich_code": "G3",
+      "name": "Erodieren (Senk + Draht)",
+      "seite": "Halle",
+      "kopfzahl_2021": 18,
+      "typische_rolle": "Werkzeugmechaniker",
+      "schreibt": "Brennzeiten, Zellenbelegung, Stoermeldung"
+    },
+    {
+      "bereich_code": "G4",
+      "name": "Montage / Tuschieren",
+      "seite": "Halle",
+      "kopfzahl_2021": 36,
+      "typische_rolle": "Werkzeugmechaniker Formentechnik",
+      "schreibt": "Montageprotokoll, Nacharbeitsmeldung"
+    },
+    {
+      "bereich_code": "G5",
+      "name": "Polieren / Oberflaeche",
+      "seite": "Halle",
+      "kopfzahl_2021": 12,
+      "typische_rolle": "Werkzeugmechaniker",
+      "schreibt": "Oberflaechenfreigabe"
+    },
+    {
+      "bereich_code": "G6",
+      "name": "Technikum / Einfahren",
+      "seite": "Halle",
+      "kopfzahl_2021": 14,
+      "typische_rolle": "Verfahrensmechaniker Kunststoff",
+      "schreibt": "Einfahrprotokoll, Spritzparameter, FAT"
+    },
+    {
+      "bereich_code": "G7",
+      "name": "Messraum",
+      "seite": "Halle",
+      "kopfzahl_2021": 10,
+      "typische_rolle": "Qualitaetspruefer",
+      "schreibt": "Messprotokolle"
+    },
+    {
+      "bereich_code": "G8",
+      "name": "Instandhaltung",
+      "seite": "Halle",
+      "kopfzahl_2021": 8,
+      "typische_rolle": "Betriebstechnik",
+      "schreibt": "Wartung Maschinen und Klimatisierung"
+    },
+    {
+      "bereich_code": "G9",
+      "name": "Logistik / Versand",
+      "seite": "Halle",
+      "kopfzahl_2021": 6,
+      "typische_rolle": "Fachkraft Lagerlogistik",
+      "schreibt": "Verpackung, Zerlegung nach FAT, Versand"
+    }
+  ]
+}

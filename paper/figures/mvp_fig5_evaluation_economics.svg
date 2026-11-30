@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 326" width="900" height="326">
+  <defs>
+    <style>
+      .sans { font-family: "Helvetica Neue", "DejaVu Sans", Arial, sans-serif; }
+      .mono { font-family: "DejaVu Sans Mono", Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="326" fill="#ffffff" />
+
+  <!-- ================= PANEL (a): DIAGNOSTIC ABLATION + 95% CI ================= -->
+  <text x="16" y="20" class="sans" font-size="10.8" font-weight="700" fill="#16181b">(a) Diagnostic Ablation</text>
+  <rect x="16" y="29" width="9" height="7" fill="#31363c" />
+  <text x="29" y="36" class="sans" font-size="8.3" fill="#31363c">Main (n=500)</text>
+  <rect x="98" y="29" width="9" height="7" fill="#ea500f" />
+  <text x="111" y="36" class="sans" font-size="8.3" fill="#31363c">Physics Fork (n=120)</text>
+
+  <!-- Plot box (a): x in [48, 286], y in [54, 254] (h=200, 0..100%: y = 254 - 2*pct) -->
+  <line x1="48" y1="54" x2="286" y2="54" stroke="#ebebea" />
+  <line x1="48" y1="104" x2="286" y2="104" stroke="#ebebea" />
+  <line x1="48" y1="154" x2="286" y2="154" stroke="#ebebea" />
+  <line x1="48" y1="204" x2="286" y2="204" stroke="#ebebea" />
+  <line x1="48" y1="54" x2="48" y2="254" stroke="#16181b" stroke-width="1.1" />
+  <line x1="48" y1="254" x2="286" y2="254" stroke="#16181b" stroke-width="1.1" />
+
+  <text x="43" y="58" text-anchor="end" class="mono" font-size="8" fill="#4f565e">100</text>
+  <text x="43" y="108" text-anchor="end" class="mono" font-size="8" fill="#4f565e">75</text>
+  <text x="43" y="158" text-anchor="end" class="mono" font-size="8" fill="#4f565e">50</text>
+  <text x="43" y="208" text-anchor="end" class="mono" font-size="8" fill="#4f565e">25</text>
+  <text x="43" y="258" text-anchor="end" class="mono" font-size="8" fill="#4f565e">0</text>
+  <text x="14" y="154" text-anchor="middle" transform="rotate(-90 14 154)" class="sans" font-size="9" fill="#16181b">Accuracy (%)</text>
+
+  <!-- B2: 79.4 [75.8,82.8], 50.0 [40.8,58.3] -->
+  <rect x="62" y="95.2" width="18" height="158.8" fill="#4f565e" />
+  <line x1="71" y1="88.4" x2="71" y2="102.4" stroke="#16181b" stroke-width="1.1" />
+  <line x1="67" y1="88.4" x2="75" y2="88.4" stroke="#16181b" stroke-width="1" />
+  <line x1="67" y1="102.4" x2="75" y2="102.4" stroke="#16181b" stroke-width="1" />
+  <rect x="82" y="154.0" width="18" height="100.0" fill="#f3ad8a" />
+  <line x1="91" y1="137.4" x2="91" y2="172.4" stroke="#ab3b07" stroke-width="1.1" />
+  <line x1="87.5" y1="137.4" x2="94.5" y2="137.4" stroke="#ab3b07" stroke-width="1" />
+  <line x1="87.5" y1="172.4" x2="94.5" y2="172.4" stroke="#ab3b07" stroke-width="1" />
+  <text x="81" y="269" text-anchor="middle" class="sans" font-size="8.6" font-weight="700" fill="#16181b">B2</text>
+  <text x="81" y="281" text-anchor="middle" class="sans" font-size="7.6" fill="#4f565e">Linear</text>
+
+  <!-- S1: 72.4 [68.4,76.2], 50.0 [40.8,59.2] -->
+  <rect x="118" y="109.2" width="18" height="144.8" fill="#4f565e" />
+  <line x1="127" y1="101.6" x2="127" y2="117.2" stroke="#16181b" stroke-width="1.1" />
+  <line x1="123" y1="101.6" x2="131" y2="101.6" stroke="#16181b" stroke-width="1" />
+  <line x1="123" y1="117.2" x2="131" y2="117.2" stroke="#16181b" stroke-width="1" />
+  <rect x="138" y="154.0" width="18" height="100.0" fill="#f3ad8a" />
+  <line x1="147" y1="135.6" x2="147" y2="172.4" stroke="#ab3b07" stroke-width="1.1" />
+  <line x1="143.5" y1="135.6" x2="150.5" y2="135.6" stroke="#ab3b07" stroke-width="1" />
+  <line x1="143.5" y1="172.4" x2="150.5" y2="172.4" stroke="#ab3b07" stroke-width="1" />
+  <text x="137" y="269" text-anchor="middle" class="sans" font-size="8.6" font-weight="700" fill="#16181b">S1</text>
+  <text x="137" y="281" text-anchor="middle" class="sans" font-size="7.6" fill="#4f565e">RAG</text>
+
+  <!-- S2: 86.0 [82.8,89.0], 50.0 [40.8,59.2] -->
+  <rect x="174" y="82.0" width="18" height="172.0" fill="#31363c" />
+  <line x1="183" y1="76.0" x2="183" y2="88.4" stroke="#16181b" stroke-width="1.1" />
+  <line x1="179" y1="76.0" x2="187" y2="76.0" stroke="#16181b" stroke-width="1" />
+  <line x1="179" y1="88.4" x2="187" y2="88.4" stroke="#16181b" stroke-width="1" />
+  <rect x="194" y="154.0" width="18" height="100.0" fill="#f3ad8a" />
+  <line x1="203" y1="135.6" x2="203" y2="172.4" stroke="#ab3b07" stroke-width="1.1" />
+  <line x1="199.5" y1="135.6" x2="206.5" y2="135.6" stroke="#ab3b07" stroke-width="1" />
+  <line x1="199.5" y1="172.4" x2="206.5" y2="172.4" stroke="#ab3b07" stroke-width="1" />
+  <text x="193" y="269" text-anchor="middle" class="sans" font-size="8.6" font-weight="700" fill="#16181b">S2</text>
+  <text x="193" y="281" text-anchor="middle" class="sans" font-size="7.6" fill="#4f565e">Graph</text>
+
+  <!-- S3: 96.8 [95.2,98.2], 96.7 [93.3,99.2] -->
+  <rect x="230" y="60.4" width="18" height="193.6" fill="#1c6b44" />
+  <line x1="239" y1="57.6" x2="239" y2="63.6" stroke="#16181b" stroke-width="1.1" />
+  <line x1="235.5" y1="57.6" x2="242.5" y2="57.6" stroke="#16181b" stroke-width="1" />
+  <line x1="235.5" y1="63.6" x2="242.5" y2="63.6" stroke="#16181b" stroke-width="1" />
+  <rect x="250" y="60.6" width="18" height="193.4" fill="#ea500f" />
+  <line x1="259" y1="55.6" x2="259" y2="67.4" stroke="#ab3b07" stroke-width="1.1" />
+  <line x1="255.5" y1="55.6" x2="262.5" y2="55.6" stroke="#ab3b07" stroke-width="1" />
+  <line x1="255.5" y1="67.4" x2="262.5" y2="67.4" stroke="#ab3b07" stroke-width="1" />
+  <text x="249" y="46" text-anchor="middle" class="mono" font-size="8" font-weight="700" fill="#1c6b44">96.8 / 96.7</text>
+  <text x="249" y="269" text-anchor="middle" class="sans" font-size="8.6" font-weight="700" fill="#1c6b44">S3</text>
+  <text x="249" y="281" text-anchor="middle" class="sans" font-size="7.6" fill="#1c6b44">Hybrid</text>
+
+  <text x="167" y="302" text-anchor="middle" class="sans" font-size="8.2" font-style="italic" fill="#4f565e">Error bars: 95% bootstrap CI · S3 AUROC = 1.000</text>
+
+  <!-- ================= PANEL (b): 5-YEAR NET SAVINGS ================= -->
+  <text x="322" y="20" class="sans" font-size="10.8" font-weight="700" fill="#16181b">(b) 5-Year Net Savings (€54.1M/yr Plant)</text>
+  <text x="322" y="35" class="sans" font-size="8.3" fill="#4f565e">Net of −€181.4k error &amp; supervisor-review cost</text>
+
+  <!-- Plot box (b): x in [366, 606] (w=240, alpha 0..75%: x=366+a/75*240), y in [54, 254] (-0.25M..+1.50M -> y(M)=225.4 - M*114.3) -->
+  <line x1="366" y1="54.0" x2="606" y2="54.0" stroke="#ebebea" />
+  <line x1="366" y1="111.1" x2="606" y2="111.1" stroke="#ebebea" />
+  <line x1="366" y1="168.3" x2="606" y2="168.3" stroke="#ebebea" />
+  <line x1="366" y1="225.4" x2="606" y2="225.4" stroke="#31363c" stroke-width="0.9" stroke-dasharray="4 3" />
+
+  <line x1="366" y1="54" x2="366" y2="254" stroke="#16181b" stroke-width="1.1" />
+  <line x1="366" y1="254" x2="606" y2="254" stroke="#16181b" stroke-width="1.1" />
+
+  <text x="361" y="58" text-anchor="end" class="mono" font-size="8" fill="#4f565e">+1.5</text>
+  <text x="361" y="115" text-anchor="end" class="mono" font-size="8" fill="#4f565e">+1.0</text>
+  <text x="361" y="172" text-anchor="end" class="mono" font-size="8" fill="#4f565e">+0.5</text>
+  <text x="361" y="229" text-anchor="end" class="mono" font-size="8" font-weight="700" fill="#16181b">0.0</text>
+  <text x="326" y="154" text-anchor="middle" transform="rotate(-90 326 154)" class="sans" font-size="9" fill="#16181b">Net Savings (€M)</text>
+
+  <!-- X ticks: 0, 25, 50, 75 -->
+  <text x="366" y="269" text-anchor="middle" class="mono" font-size="8.2" fill="#4f565e">0%</text>
+  <text x="446" y="269" text-anchor="middle" class="mono" font-size="8.2" fill="#4f565e">25%</text>
+  <text x="526" y="269" text-anchor="middle" class="mono" font-size="8.2" fill="#4f565e">50%</text>
+  <text x="606" y="269" text-anchor="middle" class="mono" font-size="8.2" fill="#4f565e">75%</text>
+  <text x="486" y="287" text-anchor="middle" class="sans" font-size="9" fill="#16181b">Operational Adoption α</text>
+
+  <!-- 95% CI Ribbon -->
+  <polygon points="366,246.1 398,220.8 446,182.8 526,119.3 606,55.7 606,82.9 526,137.0 446,191.5 398,224.2 366,246.1" fill="#ea500f" fill-opacity="0.14" />
+  <!-- Main Line -->
+  <polyline points="366,246.1 394.1,225.4 398,222.6 446,187.2 526,128.2 606,69.3" fill="none" stroke="#ea500f" stroke-width="2" />
+
+  <!-- Break-even marker -->
+  <line x1="394.1" y1="212" x2="394.1" y2="254" stroke="#1c6b44" stroke-width="1" stroke-dasharray="3 2" />
+  <circle cx="394.1" cy="225.4" r="3.4" fill="#1c6b44" />
+  <text x="401" y="244" class="mono" font-size="8" font-weight="700" fill="#1c6b44">α* = 8.79%</text>
+
+  <!-- Data dots + crisp non-overlapping labels -->
+  <circle cx="446" cy="187.2" r="3.2" fill="#ea500f" />
+  <text x="441" y="178" text-anchor="end" class="mono" font-size="8.2" font-weight="700" fill="#16181b">+€334k</text>
+  <circle cx="526" cy="128.2" r="3.4" fill="#ea500f" />
+  <text x="520" y="119" text-anchor="end" class="mono" font-size="8.4" font-weight="700" fill="#16181b">+€850k</text>
+  <circle cx="606" cy="69.3" r="3.4" fill="#ea500f" />
+  <text x="600" y="61" text-anchor="end" class="mono" font-size="8.4" font-weight="700" fill="#ab3b07">+€1.37M</text>
+
+  <text x="486" y="302" text-anchor="middle" class="sans" font-size="8.2" font-style="italic" fill="#4f565e">Base €850k = 0.31% rev · Tier 1–2 HW €1.5k–€15k</text>
+
+  <!-- ================= PANEL (c): ROLLING-YEAR MEMORY COMPOUNDING ================= -->
+  <text x="646" y="20" class="sans" font-size="10.8" font-weight="700" fill="#16181b">(c) Causal Memory Growth</text>
+  <text x="646" y="35" class="sans" font-size="8.3" fill="#4f565e">Prior-year fault-signature coverage</text>
+
+  <!-- Plot box (c): x in [686, 882] (w=196, 2020..2024: step 49), y in [54, 254] (60%..100%: y = 254 - (pct-60)*5) -->
+  <line x1="686" y1="54" x2="882" y2="54" stroke="#ebebea" />
+  <line x1="686" y1="104" x2="882" y2="104" stroke="#ebebea" />
+  <line x1="686" y1="154" x2="882" y2="154" stroke="#ebebea" />
+  <line x1="686" y1="204" x2="882" y2="204" stroke="#ebebea" />
+  <line x1="686" y1="54" x2="686" y2="254" stroke="#16181b" stroke-width="1.1" />
+  <line x1="686" y1="254" x2="882" y2="254" stroke="#16181b" stroke-width="1.1" />
+
+  <text x="681" y="58" text-anchor="end" class="mono" font-size="8" fill="#4f565e">100</text>
+  <text x="681" y="108" text-anchor="end" class="mono" font-size="8" fill="#4f565e">90</text>
+  <text x="681" y="158" text-anchor="end" class="mono" font-size="8" fill="#4f565e">80</text>
+  <text x="681" y="208" text-anchor="end" class="mono" font-size="8" fill="#4f565e">70</text>
+  <text x="681" y="258" text-anchor="end" class="mono" font-size="8" fill="#4f565e">60</text>
+  <text x="649" y="154" text-anchor="middle" transform="rotate(-90 649 154)" class="sans" font-size="9" fill="#16181b">Coverage (%)</text>
+
+  <!-- Points: 2020=72.5 (y=191.5), 2021=81.25 (y=147.8), 2022=83.1 (y=138.5), 2023=89.08 (y=108.6), 2024=85.99 (y=124.1) -->
+  <polyline points="686,191.5 735,147.8 784,138.5 833,108.6 882,124.1" fill="none" stroke="#1b538d" stroke-width="2" />
+  <circle cx="686" cy="191.5" r="3.4" fill="#1b538d" />
+  <text x="692" y="207" class="mono" font-size="7.8" fill="#16181b">72.5%</text>
+  <circle cx="735" cy="147.8" r="3.4" fill="#1b538d" />
+  <text x="735" y="139" text-anchor="middle" class="mono" font-size="7.8" fill="#16181b">81.3%</text>
+  <circle cx="784" cy="138.5" r="3.4" fill="#1b538d" />
+  <text x="784" y="129" text-anchor="middle" class="mono" font-size="7.8" fill="#16181b">83.1%</text>
+  <circle cx="833" cy="108.6" r="3.6" fill="#1c6b44" />
+  <text x="833" y="99" text-anchor="middle" class="mono" font-size="8" font-weight="700" fill="#1c6b44">89.1%</text>
+  <circle cx="882" cy="124.1" r="3.4" fill="#1b538d" />
+  <text x="876" y="140" text-anchor="end" class="mono" font-size="7.8" fill="#16181b">86.0%</text>
+
+  <!-- X ticks -->
+  <text x="686" y="269" text-anchor="middle" class="mono" font-size="8" fill="#4f565e">2020</text>
+  <text x="735" y="269" text-anchor="middle" class="mono" font-size="8" fill="#4f565e">'21</text>
+  <text x="784" y="269" text-anchor="middle" class="mono" font-size="8" fill="#4f565e">'22</text>
+  <text x="833" y="269" text-anchor="middle" class="mono" font-size="8" fill="#4f565e">'23</text>
+  <text x="882" y="269" text-anchor="middle" class="mono" font-size="8" fill="#4f565e">'24</text>
+  <text x="784" y="287" text-anchor="middle" class="sans" font-size="9" fill="#16181b">Evaluation Year</text>
+  <text x="784" y="302" text-anchor="middle" class="sans" font-size="8.2" font-style="italic" fill="#4f565e">Validated cases: 2,361 → 3,453</text>
+</svg>

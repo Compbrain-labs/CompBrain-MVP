@@ -1,0 +1,37 @@
+\begin{table*}[tbp]
+\centering
+\small
+\begin{threeparttable}
+\caption{Held-out 2020--2024 diagnostic accuracy benchmarks: zero-leakage system ablation ($n=500$, zero error-code hints, uniform safety gate on every input), ambiguous Physics-Decisive Forks ($n=120$), and standalone local RTX~3070 LLMs (\texttt{qwen2.5:7b} Base vs.\ 1-hour Tesla~T4 PoC \texttt{compbrain-pmb} 3B QLoRA).}
+\label{tab:ablation}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccc}
+\toprule
+\textbf{System Variant} & \textbf{Overall [95\% CI]} & \textbf{6-Q} & \textbf{Playbook} & \textbf{Forks} & \textbf{Near / Stealth OOD} & \textbf{False Stops} & \textbf{AUROC / FPR@95} & \textbf{McNemar / Speed} \\
+\midrule
+\multicolumn{9}{l}{\textit{Part A: Zero-Leakage 4-Tier System Ablation ($n=500$: 400 Known + 50 Novel Faults + 50 Bad-Sensor Stealth Faults)}} \\
+B2: TF-IDF + Linear ML ($\le$2019) & 79.4\% [75.8, 82.8] & 89.1\% & 92.3\% & 93.7\% & 64.0\% / 0.0\% & 8.5\% & 0.672 / 82.8\% & Baseline \\
+S1: Raw Keyword Search RAG ($\le$2019) & 72.4\% [68.4, 76.2] & 72.6\% & 94.6\% & 94.7\% & 44.0\% / 0.0\% & 8.0\% & 0.802 / 27.3\% & $-7.0$ pp vs.\ B2 ($p < 10^{-4}$) \\
+S2: Causal Graph + RAG ($\le$2019) & 86.0\% [82.8, 89.0] & 94.3\% & 94.6\% & 96.8\% & 100.0\% / 0.0\% & 0.2\% & 0.641 / 100.0\% & $+6.6$ pp vs.\ B2 ($p < 10^{-4}$) \\
+\textbf{S3: Full Hybrid (Graph + Live PINN)} & \textbf{96.8\% [95.2, 98.2]} & \textbf{94.3\%} & \textbf{97.7\%} & \textbf{96.8\%} & \textbf{100.0\% / 100.0\%} & \textbf{0.2\%} & \textbf{1.000 / 0.0\%} & $+10.8$ pp vs.\ S2 ($p < 10^{-4}$) \\
+\midrule
+\multicolumn{9}{l}{\textit{Part B: Ambiguous Physics-Decisive Forks ($n=120$: Identical Shift Text, 60 Slow Thermal vs.\ 60 Normal)}} \\
+B2: TF-IDF + Linear ML & 50.0\% [40.8, 58.3] & --- & --- & 50.0\% & \multicolumn{2}{c}{S-28: 0.0\% / S-24: 100.0\%} & p50 0.32 ms & Coin-flip ceiling (50\%) \\
+S1: Raw Keyword Search RAG & 50.0\% [40.8, 59.2] & --- & --- & 50.0\% & \multicolumn{2}{c}{S-28: 66.7\% / S-24: 33.3\%} & p50 0.12 ms & Coin-flip ceiling (50\%) \\
+S2: Causal Graph + RAG & 50.0\% [40.8, 59.2] & --- & --- & 50.0\% & \multicolumn{2}{c}{S-28: 0.0\% / S-24: 100.0\%} & p50 0.15 ms & Coin-flip ceiling (50\%) \\
+\textbf{S3: Full Hybrid + Live PINN} & \textbf{96.7\% [93.3, 99.2]} & --- & --- & \textbf{96.7\%} & \multicolumn{2}{c}{\textbf{S-28: 96.7\% / S-24: 96.7\%}} & p50 3.29 ms & \textbf{+56 flips} ($p = 3.18 \times 10^{-15}$) \\
+\midrule
+\multicolumn{9}{l}{\textit{Part C: Standalone Local RTX~3070 Ollama LLMs (Without Graph or Physics Tools Attached)}} \\
+Live \texttt{qwen2.5:7b} Base (Sanit., $n=80$) & 11.2\% (len.\ 23.8\%) & 0.0\% & 0.0\% & 30.0\% & 15.0\% OOD & 1.7\% & Schema 35.0\% & p50 3907\,ms \\
+Live \texttt{compbrain-pmb} 3B QLoRA ($n=80$) & 21.2\% (len.\ 31.2\%) & 55.0\% & 0.0\% & 15.0\% & 30.0\% OOD & 13.3\% & Schema 51.2\% ($p = 0.0044$) & 1.47$\times$ faster ($p = 0.1338$) \\
+Live \texttt{qwen2.5:7b} Base (Phys-Fork, $n=40$) & 0.0\% (len.\ 50.0\%) & --- & --- & 0.0\% & --- & 0.0\% & Schema 100.0\% & p50 5879\,ms \\
+Live \texttt{compbrain-pmb} 3B QLoRA (Phys-Fork, $n=40$) & 15.0\% (len.\ 15.0\%) & --- & --- & 15.0\% & --- & 67.5\% & Schema 92.5\% & 3.45$\times$ faster ($p = 0.0313$) \\
+\bottomrule
+\end{tabular}%
+}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notes:} On scrubbed text alone, a linear TF-IDF classifier B2 (79.4\%) candidly outperforms raw keyword RAG S1 (72.4\%); adding our Causal Process Graph (S2, 86.0\%) beats both ($p < 10^{-4}$), and our deterministic Causal Graph + Live PINN orchestrator (S3, 96.8\%, running without QLoRA inside the decision loop) flips +54 decisions ($p = 1.11 \times 10^{-16}$). Standalone edge LLMs (Part~C) confirm that our 1-hour 3B QLoRA improves JSON schema validity (+16.2\,pp, $p = 0.0044$) at $1.47\text{--}3.45\times$ faster speed than 7B Base, and therefore acts strictly as an optional local formatter downstream of Graph and Physics tools.
+\end{tablenotes}
+\end{threeparttable}
+\end{table*}

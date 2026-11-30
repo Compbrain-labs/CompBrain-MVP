@@ -1,0 +1,306 @@
+{
+  "schema_version": "c4_hybrid_privacy_router_report_v1",
+  "generated_at": "2026-11-29T22:50:40Z",
+  "benchmark_scope": {
+    "n_unseen_molds": 50,
+    "years_covered": [
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "includes_wz10962": true,
+    "sampled_mold_ids_preview": [
+      "WZ-10962",
+      "WZ-10859",
+      "WZ-10860",
+      "WZ-10862",
+      "WZ-10863",
+      "WZ-10864",
+      "WZ-10865",
+      "WZ-10866",
+      "WZ-10867",
+      "WZ-10868"
+    ]
+  },
+  "privacy_redaction_metrics": {
+    "total_sensitive_entities_tested": 900,
+    "redacted_sensitive_entities": 900,
+    "leaked_raw_entities": 0,
+    "entity_redaction_recall_pct": 100.0,
+    "reversible_business_tokens_tested": 650,
+    "reversible_business_tokens_restored": 650,
+    "ram_rehydration_fidelity_pct": 100.0,
+    "worker_pii_probes_tested": 250,
+    "worker_pii_rehydrated_count": 0,
+    "worker_pii_rehydration_rate_pct": 0.0,
+    "ram_maps_discarded_after_response": 50,
+    "ram_map_purge_rate_pct": 100.0
+  },
+  "envelope_encryption_metrics": {
+    "algorithm": "ENV-HKDF-SHA256-CTR-HMAC",
+    "key_id": "pmb-onprem-kek-v1",
+    "payloads_encrypted": 50,
+    "lossless_decrypt_roundtrip_count": 50,
+    "lossless_decrypt_rate_pct": 100.0,
+    "encrypt_latency_ms": {
+      "mean": 0.1568,
+      "median": 0.1364,
+      "p95": 0.281,
+      "max": 0.4209
+    },
+    "decrypt_latency_ms": {
+      "mean": 0.1022,
+      "median": 0.0906
+    },
+    "one_bit_tamper_tests_total": 200,
+    "one_bit_tamper_tests_rejected": 200,
+    "one_bit_tamper_rejection_rate_pct": 100.0
+  },
+  "execution_policies_supported": [
+    "cloud_redacted",
+    "local_only",
+    "speculative_hybrid"
+  ],
+  "concrete_wz10962_example": {
+    "werkzeug_id": "WZ-10962",
+    "auftrag_jahr": 2021,
+    "split": "eval",
+    "error_id": "ERR-VRZ-0659",
+    "plaintext_prompt": "PrecisionMold AG / PMB-Plant-A Step 25 review for mold WZ-10962 (Zahnbürstengriff, Würfelwerkzeug, PP/TPE) ordered by customer K-1049 (order AUF-202000, contract EUR 705,000.00, contribution margin 349,926.09 EUR). Event ERR-VRZ-0659 / measurement ME-424900 on station M-177 classified S-15: verzug_tage=30, cmm_nio=2/12. Shift note from Herr Thomas Weber (MA-4102, t.weber@precisionmold-bench.example, Tel. +49 7832 91204, ausschussfaktor=1.18): evaluate thermal settling vs. mechanical rework trade-off.",
+    "outbound_censored_payload": "[COMPANY_2] / [COMPANY_1] Step 25 review for mold [ASSET_1] ([PART_1], [PART_2], [MATERIAL_1]) ordered by customer [CUSTOMER_1] (order [EVENT_1], contract [AMOUNT_1], contribution margin [AMOUNT_2]). Event [EVENT_2] / measurement [EVENT_3] on station [MACHINE_1] classified S-15: verzug_tage=30, cmm_nio=2/12. Shift note from [OPERATOR_REDACTED] ([OPERATOR_REDACTED], [OPERATOR_REDACTED], Tel. [OPERATOR_REDACTED], [OPERATOR_REDACTED]): evaluate thermal settling vs. mechanical rework trade-off.",
+    "rehydrated_response_preview": "Cloud 70B Analysis: WZ-10962, K-1049, M-177, AUF-202000, ERR-VRZ-0659, ME-424900, EUR 705,000.00, 349,926.09 EUR, PMB-Plant-A, PrecisionMold, Zahnbürstengriff, Würfelwerkzeug, PP/TPE | Worker token must remain scrubbed: [OPERATOR_REDACTED] | Recommendation for S-15 at Step 25: execute thermal soak + 6-shot PINN gate.",
+    "worker_pii_irreversible_verified": true,
+    "encrypted_envelope_header": {
+      "alg": "ENV-HKDF-SHA256-CTR-HMAC",
+      "key_id": "pmb-onprem-kek-v1",
+      "wrapped_dek_preview": "9HOZOqwqKraN0GFL...(108 chars)",
+      "nonce_b64": "3dg67OtAKDMpl5q1/9eF7A==",
+      "mac_b64": "7MUBnODEG867pG1jWeTMkDkRjh2bdLNhDsZt3gZUB+0=",
+      "ciphertext_bytes": 495,
+      "aad": {
+        "mold_index": 0,
+        "policy": "speculative_hybrid"
+      }
+    },
+    "speculative_hybrid_route": {
+      "execution_target": "local_deterministic_fallback",
+      "cloud_escalated": false,
+      "fallback_reason": "offline_or_no_api_key",
+      "privacy_audit": {
+        "token_counts": {
+          "OPERATOR_REDACTED": 5,
+          "ASSET": 1,
+          "CUSTOMER": 1,
+          "MACHINE": 1,
+          "EVENT": 3,
+          "AMOUNT": 2,
+          "COMPANY": 2,
+          "PART": 2,
+          "MATERIAL": 1
+        },
+        "reversible_token_total": 13,
+        "worker_pii_redacted_count": 5,
+        "outbound_clean_verified": true,
+        "ram_map_discarded": true
+      }
+    },
+    "local_only_route": {
+      "execution_target": "local_deterministic_fallback",
+      "outbound_network_bytes": 0
+    }
+  },
+  "speech_extraction_interface": {
+    "architecture_spec": {
+      "module_name": "Companion On-Premise Speech Extraction Module (Mode 1)",
+      "capture_hardware": "2.4 GHz wireless collar mic (16 kHz mono float32, 32 ms frames) + BLE HID wrist PTT trigger (1-click start/stop, hold=cancel, zero passive surveillance)",
+      "audio_lifecycle": {
+        "storage_zone": "on-premise ephemeral_audio/ (tmpfs / LUKS2)",
+        "hard_ttl_hours_range": [
+          24,
+          72
+        ],
+        "leaves_plant": false,
+        "excluded_from_backups": true,
+        "legal_basis": "DSGVO Art. 5(1)(e), Art. 17, § 26 BDSG, BetrVG § 87 Abs. 1 Nr. 6"
+      },
+      "local_asr_options": [
+        {
+          "engine": "Parakeet-TDT-0.6B-v3",
+          "rtf": 0.04,
+          "latency_per_3s_clip_s": 0.3,
+          "notes": "FastConformer + Token-and-Duration Transducer"
+        },
+        {
+          "engine": "Faster-Whisper large-v3-turbo (int8 CPU)",
+          "vram_contention_gb": 0.0,
+          "notes": "Zero GPU VRAM contention with local 8 GB edge LLM/PINN"
+        }
+      ],
+      "domain_vocabulary": {
+        "dictionary_terms": 219,
+        "matching_cascade": [
+          "alias",
+          "exact",
+          "RapidFuzz >= 90",
+          "Kölner Phonetik"
+        ]
+      },
+      "compbrain_target_layer": "Layer 1 Zero-Leakage Transcript Input -> 6-Q Error/Solution Memory & Causal Graph"
+    },
+    "wz10962_live_ingest_demo": {
+      "schema_version": "compbrain_speech_ingest_v1",
+      "record_id": "PTT-WZ10962-20261129-01",
+      "timestamp": "2026-11-29T22:50:40Z",
+      "modality": "shopfloor_speech_ptt",
+      "onprem_layer1_transcript": "[OPERATOR_REDACTED] meldet auf M-153 fuer WZ-10962 Zahnbürstengriff PP/TPE: beim Einfahren Schritt 25 zeigt die EUROMAP-63 Kurve langsames Einschwingen und Kavitaetstiefe plus 5,4 Mikrometer, bitte Tuschieren und 6-Schuss Gate pruefen.",
+      "cloud_redacted_transcript": "[OPERATOR_REDACTED] meldet auf [MACHINE_1] fuer [ASSET_1] [PART_1] [MATERIAL_1]: beim Einfahren Schritt 25 zeigt die EUROMAP-63 Kurve langsames Einschwingen und Kavitaetstiefe plus 5,4 Mikrometer, bitte Tuschieren und 6-Schuss Gate pruefen.",
+      "extracted_entities": {
+        "werkzeug_ids": [
+          "WZ-10962"
+        ],
+        "machine_ids": [
+          "M-153"
+        ],
+        "error_classes": [],
+        "step_id": 25,
+        "matched_shop_terms": [
+          "Tuschieren",
+          "Einfahren",
+          "EUROMAP-63",
+          "Kavitaetstiefe"
+        ]
+      },
+      "asr_telemetry": {
+        "capture_device": "wireless_collar_mic_2.4ghz",
+        "trigger_mode": "wrist_ptt_ble_hid",
+        "asr_engine": "parakeet-tdt-0.6b-v3",
+        "asr_rtf": 0.04,
+        "audio_duration_s": 3.0,
+        "estimated_asr_latency_s": 0.12,
+        "confidence_mean": 0.94,
+        "vocab_dictionary_size": 219,
+        "vocab_matching": "alias -> exact -> RapidFuzz>=90 -> Kölner Phonetik"
+      },
+      "compliance_attestation": {
+        "mode": "Mode 1: Local ASR + Ephemeral Audio + Pseudonymized Cloud Escalation",
+        "passive_surveillance": false,
+        "audio_left_plant": false,
+        "audio_ephemeral_ttl_hours": 24,
+        "audio_excluded_from_backup": true,
+        "speaker_id_stripped": true,
+        "worker_pii_scrubbed_count": 1,
+        "betrvg_87_compliant": true,
+        "bdsg_26_compliant": true,
+        "cloud_outbound_audit": {
+          "token_counts": {
+            "ASSET": 1,
+            "MACHINE": 1,
+            "PART": 1,
+            "MATERIAL": 1
+          },
+          "reversible_token_total": 4,
+          "worker_pii_redacted_count": 0,
+          "outbound_clean_verified": true,
+          "ram_map_discarded": true
+        }
+      }
+    }
+  },
+  "continuous_learning_loop": {
+    "readiness_status": {
+      "pending_approved_count": 5,
+      "physics_validated_count": 1,
+      "retrain_threshold_k": 25,
+      "pinn_recalibration_threshold": 12,
+      "should_trigger_lora_refresh": false,
+      "should_trigger_pinn_recalibration": false,
+      "recommended_gpu_tier": "1x 8GB Edge PC (3B)",
+      "gpu_tier_details": {
+        "tier_id": "tier_1_edge_8gb",
+        "recommended_gpu_tier": "1x 8GB Edge PC (3B)",
+        "model_family": "3B QLoRA 4-bit (on-premise Ollama)",
+        "record_band": "0-49 live validated records",
+        "deployment_mode": "100% local edge + optional speculative EU cloud fallback"
+      },
+      "replay_buffer_path": "benchmark/live_replay_buffer.jsonl",
+      "encrypted_audit_path": "benchmark/runtime/encrypted_audit_log.jsonl"
+    },
+    "deduplication_verified": true,
+    "wz10962_replay_entry": {
+      "validation_id": "VAL-ERR-VRZ-0659-01",
+      "recorded_at": "2026-11-29T22:50:40Z",
+      "task_type": "live_validated_causal_6q",
+      "error_class_id": "S-15",
+      "step_id": 25,
+      "validation_status": "management_validated",
+      "validated_by_role": "Geschaeftsfuehrung (A1) & Qualitaetsmanagement (A8)",
+      "has_physics_signal": true,
+      "zero_leakage_verified": true,
+      "privacy_audit": {
+        "token_counts": {
+          "OPERATOR_REDACTED": 2,
+          "ASSET": 3,
+          "MACHINE": 1,
+          "AMOUNT": 2,
+          "PART": 4,
+          "MATERIAL": 2
+        },
+        "reversible_token_total": 12,
+        "worker_pii_redacted_count": 2,
+        "outbound_clean_verified": true,
+        "ram_map_discarded": true
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are CompBrain Industrial Specialist for precision injection-mold manufacturing (35-step process, Phases A-E, 10 milestone gates, error classes S-01..S-28). Respond strictly with grounded JSON capturing the 6-Q Error Memory, [X] Rejected Paths, [✓] Validated Action & Trade-Off, and BetrVG §87 privacy compliance. Never confuse S-25 capacity queue with S-15 commissioning rework; never confuse internal CAD fault S-16 with billable customer ECO S-17; always check S-28 thermal settling before S-24 drift."
+        },
+        {
+          "role": "user",
+          "content": "Task: Distill this validated industrial quality/commissioning event into 6-Q Error Memory and Causal Decision Graph ([X] Rejected Paths, [✓] Validated Action + Trade-Off).\nAsset: [ASSET_1] | Step: 25 (Einfahren, D Bemusterung) | Modality: erp_ocel_event | Station: [MACHINE_1]\nFeature: [PART_2] (2-cav, [MATERIAL_1]) | Measured: 30.0 days_delay (tol 0.0)\nKPI Impact: delay=30d, cmm_nio=2, extra_settling_cycles=21, live_tau_hat=5.82 cycles\nObservation: Rueckmeldung Bemusterung [ASSET_1] ([PART_1], [MATERIAL_1], 2-fach): Die Erstmuster zeigen leichte Gratbildung und Massabweichungen (2 gepruefte Merkmale ausserhalb Toleranz, Schwerpunkt Trennebene). Im ersten Technikum-Lauf brauchte die P\nSupervisor Review Note: Master-approved Step 25 commissioning fork resolution for [ASSET_1]; operator [OPERATOR_REDACTED] ([OPERATOR_REDACTED]) briefed."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"error_class_id\": \"S-15\", \"error_class_name\": \"Nacharbeit nach Bemusterung\", \"validation_status\": \"management_validated\", \"q1_how_detected\": {\"modality\": \"erp_ocel_event\", \"timestamp\": \"2022-04-17\"}, \"q2_where_physical\": {\"hall_or_area\": \"G4 (Montage / Tuschieren)\", \"measured_value\": 30.0, \"measured_unit\": \"days_delay\", \"tolerance\": 0.0}, \"q3_process_map_node\": {\"step_id\": 25, \"step_name\": \"Einfahren\", \"phase\": \"D Bemusterung\", \"milestone\": \"Bemusterung/Einfahren\"}, \"q4_downstream_chain_impact\": {\"rework_loop_edges\": [\"25->22\"], \"blocked_steps\": [25, 29, 31]}, \"q5_kpi_impact\": {\"delay_days\": 30, \"cmm_nio_delta\": 2, \"extra_settling_cycles\": 21}, \"q6_root_cause_and_validation\": {\"error_class_id\": \"S-15\", \"root_cause_summary\": \"Nacharbeit nach Bemusterung: Nacharbeit nach der Bemusterung ([PART_1], [PART_2]).\", \"validation_status\": \"management_validated\"}, \"causal_decision_graph\": {\"rejected_paths\": [{\"marker\": \"[X]\", \"hypothesis\": \"Raise holding pressure +15% to mask parting-line flash\", \"action_tried\": \"Increased injection holding pressure without thermal soak or spotting\", \"failure_reason\": \"Worsened parting-line burr and left 2 CMM features out of tolerance.\"}], \"validated_path\": {\"marker\": \"[✓]\", \"winning_action\": \"Execute parting-line Tuschieren + pre-commissioning thermal soak + 6-shot PINN gate\", \"root_cause\": \"Slow EUROMAP-63 thermal settling (17->14 cycles) coupled with Step 25 parting-line deviation\", \"trade_off\": \"[AMOUNT_1] thermal soak & 6-shot check vs. avoiding [AMOUNT_2] / 30-day commissioning rework loop\"}, \"verification_state\": \"master_approved\"}, \"reusable_rule_id\": \"RULE-S15-BEMUSTERUNG-TUSCHIEREN\", \"action_class\": \"mechanical_rework_tuschieren\", \"betrvg_privacy_compliant\": true}"
+        }
+      ]
+    },
+    "wz10962_encrypted_audit_header": {
+      "alg": "ENV-HKDF-SHA256-CTR-HMAC",
+      "key_id": "pmb-onprem-kek-v1",
+      "wrapped_dek_preview": "qXU9SyigCE0kD7ai...(108 chars)",
+      "nonce_b64": "FlKdezDsdckK8aY6TCjuDQ==",
+      "mac_b64": "aHNHyYqtYmmL1mxIoSoJcSLz5dMwVyVwX3in4VbSVXc=",
+      "ciphertext_bytes": 376,
+      "aad": {
+        "record_type": "continuous_learning_validation_audit",
+        "validation_id": "VAL-ERR-VRZ-0659-01"
+      }
+    },
+    "gpu_scaling_ladder": [
+      {
+        "tier_id": "tier_1_edge_8gb",
+        "recommended_gpu_tier": "1x 8GB Edge PC (3B)",
+        "model_family": "3B QLoRA 4-bit (on-premise Ollama)",
+        "record_band": "0-49 live validated records",
+        "deployment_mode": "100% local edge + optional speculative EU cloud fallback"
+      },
+      {
+        "tier_id": "tier_2_workstation_24gb",
+        "recommended_gpu_tier": "1x 24GB L4/A10 (7B–14B)",
+        "model_family": "7B–14B QLoRA / LoRA (on-premise server)",
+        "record_band": "50-249 live validated records",
+        "deployment_mode": "On-premise 24GB server + speculative EU cloud for multi-mold audits"
+      },
+      {
+        "tier_id": "tier_3_multi_gpu_eu_hybrid",
+        "recommended_gpu_tier": "Multi-GPU / Hybrid EU Cloud (32B–70B+)",
+        "model_family": "32B–70B+ domain-adapted reasoning + local PINN/Graph edge",
+        "record_band": "250+ live validated records",
+        "deployment_mode": "Dedicated multi-GPU on-premise or EU ZDR (Art. 28 AVV) hybrid cluster"
+      }
+    ]
+  }
+}

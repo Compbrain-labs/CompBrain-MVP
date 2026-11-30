@@ -1,0 +1,30 @@
+\begin{table*}[tbp]
+\centering
+\small
+\begin{threeparttable}
+\caption{Honest 5-year economic \& KPI sensitivity across $n=513$ unseen 2020--2024 molds. Every adoption rate $\alpha \in \{10\%, 25\%, 50\%, 75\%\}$ deducts real EUR penalties for missed faults (FN), false-alarm holds (FP), and supervisor reviews upfront. Bootstrap 95\% CIs show mold-to-mold variation; no artificial hypothesis tests are run on financial projections.}
+\label{tab:kpi_horizon}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Adoption Rate} ($\alpha$) & \textbf{Gross Saved (EUR)} & \textbf{FN / FP / Rev.\ Cost (EUR)} & \textbf{Net 5-Yr Savings [95\% CI]} & \textbf{Net / Mold} & \textbf{Return Ratio} & \textbf{Pos.\ Molds} & \textbf{Delay / Rework} $\Delta\%$ \\
+\midrule
+\multicolumn{8}{l}{\textit{Part A: Measured Hybrid Performance (96.8\% Acc, 1.75\% FP, 2.25\% FN, 20.2\% Review, Break-Even $\alpha^* = 8.79\%$)}} \\
+Pilot Low ($\alpha=10\%$) & 206,318 & 181,426 (121.6k/10.7k/49.2k) & +24,891 [10,325, 40,328] & +49 & $0.14\times$ & 203/513 & $-3.3\%$ / $-4.1\%$ \\
+Conservative ($\alpha=25\%$) & 515,794 & 181,426 (121.6k/10.7k/49.2k) & +334,367 [296,546, 372,626] & +652 & $1.84\times$ & 376/513 & $-8.3\%$ / $-10.2\%$ \\
+\textbf{Base} ($\alpha=50\%$) & 1,031,588 & 181,426 (121.6k/10.7k/49.2k) & \textbf{+850,161 [773,489, 928,238]} & \textbf{+1,657} & $\mathbf{4.69\times}$ & 473/513 & $\mathbf{-16.6\%}$ / $\mathbf{-20.3\%}$ \\
+Optimistic ($\alpha=75\%$) & 1,547,382 & 181,426 (121.6k/10.7k/49.2k) & +1,365,955 [1,247,066, 1,485,124] & +2,663 & $7.53\times$ & 479/513 & $-24.9\%$ / $-30.4\%$ \\
+\midrule
+\multicolumn{8}{l}{\textit{Part B: Stress Tests if Field Accuracy Drops \& Annual Memory Coverage Growth}} \\
+Measured Hybrid (96.8\% Acc) & 2,063,176 (at 100\%) & 181,426 & \textbf{Break-Even} $\alpha^* = \mathbf{8.79\%}$ & FP 1.8\% & FN 2.2\% & Rev.\ 20.2\% & Viable ($\alpha^* < 1$) \\
+Degraded Field (85.0\% Acc) & 2,043,240 (at 100\%) & 547,191 & \textbf{Break-Even} $\alpha^* = \mathbf{26.78\%}$ & FP 6.0\% & FN 9.0\% & Rev.\ 10.0\% & Viable ($\alpha^* < 1$) \\
+Noisy Baseline (70.0\% Acc) & 1,645,276 (at 100\%) & 1,074,899 & \textbf{Break-Even} $\alpha^* = \mathbf{65.33\%}$ & FP 12.0\% & FN 18.0\% & Rev.\ 12.0\% & Viable ($\alpha^* < 1$) \\
+\bottomrule
+\end{tabular}%
+}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notes:} Explicit mistake costs deducted: missed thermal/rework fault EUR~4,200, missed bottleneck/scrap fault EUR~6,800, false-alarm hold EUR~450, supervisor safety review EUR~180. Self-defined shopfloor KPIs at Base 50\% adoption: \texttt{human\_interventions} 7.06$\to$6.13/mold ($-13.2\%$; candidly $+3.4\%$ at 10\% pilot due to early review checks), \texttt{time\_to\_diagnosis\_h} 12.76$\to$9.89\,h ($-22.5\%$), excess settling cycles $-18.2\%$, CMM rejects $-32.2\%$. Measured prior-year memory coverage: 2020: 72.5\%, 2021: 81.2\%, 2022: 83.1\%, 2023: 89.1\%, 2024: 86.0\% (validated cases grow 2,361 $\to$ 3,453).
+\end{tablenotes}
+\end{threeparttable}
+\end{table*}

@@ -1,0 +1,27 @@
+\begin{table*}[tbp]
+\centering
+\small
+\begin{threeparttable}
+\caption{Held-out 2020--2024 press warm-up physics benchmark across all seven tested models ($n=159$ unseen molds, 10,000-sample bootstrap 95\% CIs). Classical 6-shot curve fitting achieves the lowest error on textbook clean curves, while our Gray-Box UDE and Two-Stage PINN outperform a plain neural net, remain size-independent ($\max|\Delta\hat{\tau}|$ across scale shifts), and give the strongest zero-worker-ID settling signal $r(\hat{\tau}, \text{pf})$.}
+\label{tab:pinn_proof}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Model} ($n=159$ Molds) & \textbf{6}$\to$\textbf{24 MAE (s) [95\% CI]} & $i=45$ \textbf{Asym.\ (s)} & \textbf{ODE RMS (Mold / Pool)} & \textbf{Inverse} $r(\hat{\tau},\text{pf})$ & \textbf{Scale Shift} $\Delta$ & \textbf{CMM MAE} ($r$) & \textbf{CMM NLL} \\
+\midrule
+\textbf{Gray-Box UDE (Two-Stage, Ours)} & \textbf{0.0870 [0.0806, 0.0934]} & \textbf{0.0136} & 0.0146 / 0.0172 & $\mathbf{+0.9566}$ & $9.54 \times 10^{-7}$ & 0.1229 ($+0.304$) & 0.3174 \\
+\textbf{Pure-ODE PINN (Two-Stage, Ours)} & \textbf{0.0873 [0.0807, 0.0940]} & \textbf{0.0072} & 0.0106 / 0.0136 & $\mathbf{+0.9551}$ & $9.54 \times 10^{-7}$ & 0.1221 ($+0.315$) & 0.3179 \\
+Pure-ODE PINN (Stage-1 AdamW) & 0.0884 [0.0819, 0.0951] & 0.0097 & 0.0123 / 0.0148 & $+0.9424$ & $9.54 \times 10^{-7}$ & 0.1263 ($+0.294$) & 0.3271 \\
+Plain Neural Net MLP ($\lambda_{\text{phys}}=0$) & 0.0987 [0.0905, 0.1071] & 0.3934 & 0.1552 / 0.1610 & $+0.7944$ & $8.243$ & 0.1274 ($+0.286$) & 0.4221 \\
+Classical Math Fit (VP-NLLS, 6-Shot) & 0.0827 [0.0767, 0.0888] & 0.0012 & 0.0000 / 0.0000 & $+0.8734$ & $4.81 \times 10^{-7}$ & 0.1267 ($+0.177$) & 0.3265 \\
+Empirical Bayes Math ODE (6-Shot) & 0.0819 [0.0761, 0.0877] & 0.0008 & 0.0000 / 0.0000 & $+0.8806$ & $1.193$ & 0.1260 ($+0.191$) & 0.3248 \\
+24-Shot Supervised Ridge (Oracle$^\dagger$) & 0.0817 [0.0759, 0.0875] & 0.0566 & 0.2033 / 0.2079 & $+0.9496$ & $3.102$ & 0.1221 ($+0.274$) & 0.3136 \\
+\bottomrule
+\end{tabular}%
+}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notes:} Paired Wilcoxon tests ($n=159$): PINN Two-Stage vs.\ plain MLP cuts $6\to 24$ MAE by 11.6\% ($p < 10^{-4}$, $d_z=0.34$), long-run $i=45$ drift by 98.2\% ($p < 10^{-4}$), and ODE residual by 93.2\% ($p < 10^{-4}$); Stage-2 L-BFGS polish reduces per-mold ODE RMS by 13.8\% (pooled 8.1\%, $p = 0.00022$) over Stage-1 AdamW. Exact screw-volume math Eq.~(\ref{eq:continuity}) matches DB dosing strokes to 0.0286\,mm MAE (switchover 0.0224\,mm, packing 0.0021\,s). CMM scrap risk prediction from early press curves alone stays modest ($r=+0.315$ PINN / $+0.304$ UDE; not statistically different from MLP, $p = 0.7773$). $^\dagger$24-Shot Ridge cheats by seeing all 24 cycles (4$\times$ more data) and cannot extrapolate continuously.
+\end{tablenotes}
+\end{threeparttable}
+\end{table*}

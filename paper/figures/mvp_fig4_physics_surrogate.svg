@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 368" width="900" height="368">
+  <defs>
+    <style>
+      .sans { font-family: "Helvetica Neue", "DejaVu Sans", Arial, sans-serif; }
+      .mono { font-family: "DejaVu Sans Mono", Consolas, monospace; }
+    </style>
+    <marker id="arr-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f565e" />
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ea500f" />
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1c6b44" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="368" fill="#ffffff" />
+
+  <!-- ================= PANEL (a): REAL 24-CYCLE DATA PLOT ================= -->
+  <text x="16" y="22" class="sans" font-size="11.2" font-weight="700" fill="#16181b">(a) Held-Out Commissioning Transients (Measured Shots &amp; ODE Fit)</text>
+
+  <!-- Plot coordinates: x in [62, 446] (w=384, i=1..24: x=62+(i-1)*16.70), y in [44, 304] (-1%..25%, y=294-10*pct) -->
+  <!-- Shaded 6-shot observation window (i=1..6 -> x=62..145.5) -->
+  <rect x="62" y="44" width="83.5" height="260" fill="#f2f3f5" />
+  <line x1="145.5" y1="44" x2="145.5" y2="304" stroke="#4f565e" stroke-width="1.1" stroke-dasharray="4 3" />
+  <text x="103.7" y="59" text-anchor="middle" class="sans" font-size="8.6" font-weight="700" fill="#4f565e">Observed</text>
+  <text x="103.7" y="70" text-anchor="middle" class="sans" font-size="8.3" fill="#4f565e">(shots 1–6)</text>
+  <text x="152" y="59" class="sans" font-size="8.6" font-style="italic" fill="#4f565e">Extrapolation horizon (shots 7–24)</text>
+
+  <!-- Horizontal Gridlines (0% baseline dashed, 5%..25% light solid) -->
+  <line x1="62" y1="44" x2="446" y2="44" stroke="#ebebea" />
+  <line x1="62" y1="94" x2="446" y2="94" stroke="#ebebea" />
+  <line x1="62" y1="144" x2="446" y2="144" stroke="#ebebea" />
+  <line x1="62" y1="194" x2="446" y2="194" stroke="#ebebea" />
+  <line x1="62" y1="244" x2="446" y2="244" stroke="#ebebea" />
+  <line x1="62" y1="294" x2="446" y2="294" stroke="#9aa0a6" stroke-width="0.9" stroke-dasharray="3 2" />
+
+  <!-- Axes (bottom spine at y=304 so sub-zero sensor jitter stays cleanly inside plot frame) -->
+  <line x1="62" y1="44" x2="62" y2="304" stroke="#16181b" stroke-width="1.1" />
+  <line x1="62" y1="304" x2="446" y2="304" stroke="#16181b" stroke-width="1.1" />
+
+  <!-- Y-axis tick labels -->
+  <text x="55" y="48" text-anchor="end" class="mono" font-size="8.5" fill="#4f565e">25%</text>
+  <text x="55" y="98" text-anchor="end" class="mono" font-size="8.5" fill="#4f565e">20%</text>
+  <text x="55" y="148" text-anchor="end" class="mono" font-size="8.5" fill="#4f565e">15%</text>
+  <text x="55" y="198" text-anchor="end" class="mono" font-size="8.5" fill="#4f565e">10%</text>
+  <text x="55" y="248" text-anchor="end" class="mono" font-size="8.5" fill="#4f565e">5%</text>
+  <text x="55" y="297" text-anchor="end" class="mono" font-size="8.5" fill="#16181b">0%</text>
+
+  <!-- Y-axis title -->
+  <text x="19" y="172" text-anchor="middle" transform="rotate(-90 19 172)" class="sans" font-size="9.5" fill="#16181b">Excess Cycle Time (t(i) − t<tspan dy="2.5" font-size="7.2">∞</tspan><tspan dy="-2.5">) / t</tspan><tspan dy="2.5" font-size="7.2">∞</tspan></text>
+
+  <!-- X-axis ticks (1, 6, 12, 18, 24) -->
+  <text x="62" y="317" text-anchor="middle" class="mono" font-size="8.5" fill="#4f565e">1</text>
+  <text x="145.5" y="317" text-anchor="middle" class="mono" font-size="8.5" font-weight="700" fill="#16181b">6</text>
+  <text x="245.7" y="317" text-anchor="middle" class="mono" font-size="8.5" fill="#4f565e">12</text>
+  <text x="345.8" y="317" text-anchor="middle" class="mono" font-size="8.5" fill="#4f565e">18</text>
+  <text x="446.0" y="317" text-anchor="middle" class="mono" font-size="8.5" fill="#4f565e">24</text>
+  <text x="254" y="336" text-anchor="middle" class="sans" font-size="9.5" fill="#16181b">Press Cycle Index i</text>
+
+  <!-- Smooth ODE Decay Curves (WZ-11009 tau=5.83 orange; WZ-11067 tau=3.46 green) -->
+  <polyline points="62,77 78.7,111 95.4,140 112.1,164 128.8,185 145.5,202 162.2,216 178.9,229 195.6,239 212.3,248 229.0,255 245.7,261 262.4,266 279.1,271 295.8,274 312.5,277 329.2,280 345.8,282 362.5,284 379.2,286 395.9,287 412.6,288 429.3,289 446.0,290" fill="none" stroke="#ea500f" stroke-width="1.8" />
+  <polyline points="62,176 78.7,206 95.4,228 112.1,244 128.8,257 145.5,266 162.2,273 178.9,278 195.6,282 212.3,285 229.0,287 245.7,289 262.4,290 279.1,291 295.8,292 312.5,292 329.2,293 345.8,293 362.5,293 379.2,294 395.9,294 412.6,294 429.3,294 446.0,294" fill="none" stroke="#1c6b44" stroke-width="1.8" />
+
+  <!-- Real Measured Points: WZ-11009 (orange circles) -->
+  <g fill="#ea500f" stroke="#ffffff" stroke-width="0.8">
+    <circle cx="62.0" cy="77" r="3.2" /><circle cx="78.7" cy="118" r="3.2" /><circle cx="95.4" cy="133" r="3.2" />
+    <circle cx="112.1" cy="161" r="3.2" /><circle cx="128.8" cy="182" r="3.2" /><circle cx="145.5" cy="203" r="3.2" />
+    <circle cx="162.2" cy="212" r="3.0" /><circle cx="178.9" cy="229" r="3.0" /><circle cx="195.6" cy="244" r="3.0" />
+    <circle cx="212.3" cy="255" r="3.0" /><circle cx="229.0" cy="254" r="3.0" /><circle cx="245.7" cy="271" r="3.0" />
+    <circle cx="262.4" cy="270" r="3.0" /><circle cx="279.1" cy="286" r="3.0" /><circle cx="295.8" cy="287" r="3.0" />
+    <circle cx="312.5" cy="290" r="3.0" /><circle cx="345.8" cy="282" r="3.0" /><circle cx="379.2" cy="296" r="3.0" />
+    <circle cx="412.6" cy="298" r="3.0" /><circle cx="446.0" cy="291" r="3.0" />
+  </g>
+
+  <!-- Real Measured Points: WZ-11067 (green squares) -->
+  <g fill="#1c6b44" stroke="#ffffff" stroke-width="0.7">
+    <rect x="59.3" y="173.3" width="5.4" height="5.4" /><rect x="76.0" y="202.3" width="5.4" height="5.4" />
+    <rect x="92.7" y="233.3" width="5.4" height="5.4" /><rect x="109.4" y="243.3" width="5.4" height="5.4" />
+    <rect x="126.1" y="261.3" width="5.4" height="5.4" /><rect x="142.8" y="262.3" width="5.4" height="5.4" />
+    <rect x="159.5" y="267.3" width="5.0" height="5.0" /><rect x="176.2" y="270.3" width="5.0" height="5.0" />
+    <rect x="192.9" y="281.3" width="5.0" height="5.0" /><rect x="209.6" y="285.3" width="5.0" height="5.0" />
+    <rect x="243.0" y="288.3" width="5.0" height="5.0" /><rect x="276.4" y="286.3" width="5.0" height="5.0" />
+    <rect x="309.8" y="296.5" width="5.0" height="5.0" /><rect x="376.5" y="287.5" width="5.0" height="5.0" />
+    <rect x="443.3" y="290.5" width="5.0" height="5.0" />
+  </g>
+
+  <!-- Clean Scientific Legend inside upper-right plot area -->
+  <rect x="242" y="76" width="196" height="58" fill="#ffffff" stroke="#dadad6" stroke-width="0.9" />
+  <circle cx="256" cy="92" r="3.4" fill="#ea500f" />
+  <text x="266" y="96" class="sans" font-size="8.8" fill="#16181b">WZ-11009 (τ̂ = 5.83, slow)</text>
+  <rect x="253" y="106" width="6" height="6" fill="#1c6b44" />
+  <text x="266" y="113" class="sans" font-size="8.8" fill="#16181b">WZ-11067 (τ̂ = 3.46, nominal)</text>
+  <text x="252" y="128" class="sans" font-size="8.3" font-style="italic" fill="#4f565e">Calibrated thermal gate τ* = 5.08</text>
+
+  <!-- Vertical divider -->
+  <line x1="472" y1="28" x2="472" y2="348" stroke="#e2e2de" stroke-width="0.9" />
+
+  <!-- ================= PANEL (b): SURROGATE & DECISION WORKFLOW ================= -->
+  <text x="492" y="22" class="sans" font-size="11.2" font-weight="700" fill="#16181b">(b) Surrogate Inference &amp; Preventative Fork</text>
+
+  <!-- Input box -->
+  <rect x="494" y="42" width="388" height="44" fill="#ffffff" stroke="#4f565e" stroke-width="1" />
+  <text x="688" y="59" text-anchor="middle" class="sans" font-size="9.8" font-weight="700" fill="#16181b">On-Premise Commissioning Inputs (Zero Worker IDs)</text>
+  <text x="688" y="75" text-anchor="middle" class="sans" font-size="8.8" fill="#4f565e">Shots 1–6 (cycle time, cushion, pressure) + 24 static mold descriptors</text>
+
+  <line x1="688" y1="86" x2="688" y2="106" stroke="#4f565e" stroke-width="1.2" marker-end="url(#arr-k)" />
+
+  <!-- Physics Core box -->
+  <rect x="494" y="110" width="388" height="72" fill="#f8f9fb" stroke="#1b538d" stroke-width="1.1" />
+  <text x="688" y="128" text-anchor="middle" class="sans" font-size="9.8" font-weight="700" fill="#1b538d">Physics-Constrained Surrogate (AdamW → L-BFGS)</text>
+  <text x="508" y="146" class="sans" font-size="8.9" fill="#16181b">• Scale-invariant τ-head: infers settling constant τ̂ (|Δτ̂| &lt; 10⁻⁶)</text>
+  <text x="508" y="161" class="sans" font-size="8.9" fill="#16181b">• Smooth ODE / UDE field: τ · dy/di + y = f(y, z, i)  (drift −63.6% MAE)</text>
+  <text x="508" y="176" class="sans" font-size="8.9" fill="#4f565e">• Exact screw-volume continuity enforced analytically (0.029 mm MAE)</text>
+
+  <!-- Decision Fork Lines -->
+  <line x1="688" y1="182" x2="688" y2="206" stroke="#4f565e" stroke-width="1.2" />
+  <line x1="590" y1="206" x2="786" y2="206" stroke="#4f565e" stroke-width="1.2" />
+  <line x1="590" y1="206" x2="590" y2="226" stroke="#ea500f" stroke-width="1.4" marker-end="url(#arr-o)" />
+  <line x1="786" y1="206" x2="786" y2="226" stroke="#1c6b44" stroke-width="1.4" marker-end="url(#arr-g)" />
+
+  <text x="582" y="201" text-anchor="end" class="mono" font-size="8.6" font-weight="700" fill="#ab3b07">τ̂ &gt; 5.08</text>
+  <text x="794" y="201" class="mono" font-size="8.6" font-weight="700" fill="#1c6b44">τ̂ &lt; 5.08</text>
+
+  <!-- Left Fork Output: WZ-11009 -->
+  <rect x="494" y="230" width="186" height="106" fill="#fff8f5" stroke="#ea500f" stroke-width="1.2" />
+  <text x="504" y="248" class="sans" font-size="9.4" font-weight="700" fill="#ab3b07">WZ-11009 (τ̂ = 5.83)</text>
+  <text x="504" y="264" class="sans" font-size="9" font-weight="700" fill="#16181b">Hold Steel Rework</text>
+  <text x="504" y="280" class="sans" font-size="8.6" fill="#31363c">Stabilize climate (20±0.5 °C),</text>
+  <text x="504" y="294" class="sans" font-size="8.6" fill="#31363c">soak inserts ≥4 h, re-scan CMM.</text>
+  <text x="504" y="314" class="sans" font-size="8.4" font-style="italic" fill="#ab3b07">Avoids €4.2k–€18k steel scrap</text>
+  <text x="504" y="326" class="sans" font-size="8.4" font-style="italic" fill="#ab3b07">from premature machining.</text>
+
+  <!-- Right Fork Output: WZ-11067 -->
+  <rect x="696" y="230" width="186" height="106" fill="#f3faf6" stroke="#1c6b44" stroke-width="1.2" />
+  <text x="706" y="248" class="sans" font-size="9.4" font-weight="700" fill="#1c6b44">WZ-11067 (τ̂ = 3.46)</text>
+  <text x="706" y="264" class="sans" font-size="9" font-weight="700" fill="#16181b">Direct Micro-Offset</text>
+  <text x="706" y="280" class="sans" font-size="8.6" fill="#31363c">Confirm climate log, quarantine</text>
+  <text x="706" y="294" class="sans" font-size="8.6" fill="#31363c">insert, apply CNC/EDM offset.</text>
+  <text x="706" y="314" class="sans" font-size="8.4" font-style="italic" fill="#1c6b44">Skips fruitless soak; avoids</text>
+  <text x="706" y="326" class="sans" font-size="8.4" font-style="italic" fill="#1c6b44">full-mold tear-down.</text>
+</svg>

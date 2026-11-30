@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Downloaded large SQLite release archive (fetched via benchmark/download_sqlite_release.py)
+benchmark/sqlite/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.tar.gz
+
+# Local environment / IDE / OS
+.env
+.DS_Store
+Thumbs.db
+*.local.toml
+*.local.json
