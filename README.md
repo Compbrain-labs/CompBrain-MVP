@@ -1,5 +1,6 @@
 # CompBrain MVP · PrecisionMold Synthetic Benchmark & Evaluation Harness
 
+[![Verify Paper & Tests](https://github.com/Compbrain-labs/CompBrain-MVP/actions/workflows/ci.yml/badge.svg)](https://github.com/Compbrain-labs/CompBrain-MVP/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/Code-Apache--2.0-blue.svg)](LICENSE)
 [![Data: CC-BY-4.0](https://img.shields.io/badge/Benchmark%20Data-CC--BY--4.0-green.svg)](DATA_LICENSE)
 [![Paper](https://img.shields.io/badge/Paper-manuscript__mvp.pdf-red.svg)](paper/manuscript_mvp.pdf)
@@ -8,6 +9,8 @@ Official public benchmark, evaluation harness, open baselines, raw experimental 
 
 > **CompBrain MVP: Causal Process Mining and Physics-Informed Operational Memory for Industrial Manufacturing**
 > Paul Spenlen, Christopher Mertens · Düsseldorf, 2026 · [`paper/manuscript_mvp.pdf`](paper/manuscript_mvp.pdf)
+
+![CompBrain MVP operational memory pipeline: read-only factory sources, six-question alignment, four-bucket local search index, and typed causal property graph under a strict 2012-2019 vs. 2020-2024 temporal split.](paper/figures/mvp_fig2_data_memory_pipeline.png)
 
 ---
 
@@ -43,6 +46,8 @@ All metrics below are independently verified directly from raw output logs and b
   - Explicit asymmetric FN/FP/review penalties deducted upfront (`€181,426` over 5 years)
   - Break-even organizational adoption: **$\alpha^* = 8.79\%$**
   - Base adoption ($\alpha = 50\%$): **+€850,161** net 5-year savings `[€773,489, €928,238]` (`-16.6%` delay, `-20.3%` rework loops, `-22.5%` time to diagnosis)
+
+![Headline evaluation results on the unseen 2020-2024 split: diagnostic ablation (n=500) and physics forks (n=120), 5-year net economic savings across operational adoption rates, and annual causal memory growth.](paper/figures/mvp_fig5_evaluation_economics.png)
 
 ---
 
